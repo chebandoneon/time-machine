@@ -1,0 +1,101 @@
+# Builds and tests everything on GitHub's machines, so it can be checked from any computer
+# (including Windows). Results and simulator screenshots appear under Actions → this run → Artifacts.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  core-linux:
+    name: Core library tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+        working-directory: Packages/TimeMachineKit
+
+  backend:
+    name: Database and AI function tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PostGIS schema, seed and security
+        run: supabase/tests/run_local_postgis_test.sh
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Edge function
+        working-directory: supabase/functions/ask-historian
+        run: |
+          deno check index.ts
+          deno test grounding.test.ts
+
+  ios:
+    name: iOS app build, tests and screenshots
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Pick a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          ios=[(k,v) for k,v in d.items() if 'iOS' in k]
+          ios.sort(key=lambda kv: [int(x) for x in kv[0].rsplit('iOS-',1)[1].split('-')])
+          for k,v in reversed(ios):
+              for dev in v:
+                  if dev['name'].startswith('iPhone'):
+                      print(dev['udid']); sys.exit()
+          ")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$UDID"
+      - name: Build and run tests
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild test \
+            -project TimeMachine.xcodeproj -scheme TimeMachine \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath build/TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/xcodebuild.log | grep -E "error:|warning: .*TimeMachine|Test Case|TEST|BUILD" || true
+          test ${PIPESTATUS[0]} -eq 0
+      - name: Screenshots of the main screens
+        if: always()
+        run: |
+          set -x
+          UDID=${{ steps.sim.outputs.udid }}
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -path "*Debug-iphonesimulator/TimeMachine.app" -maxdepth 6 | head -1)
+          [ -n "$APP" ] || exit 0
+          mkdir -p screenshots
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl location "$UDID" set 47.3717,8.5423 || true
+          xcrun simctl privacy "$UDID" grant location com.example.timemachine.app || true
+          for tab in explore timeline discover compare profile; do
+            xcrun simctl terminate "$UDID" com.example.timemachine.app || true
+            SIMCTL_CHILD_TM_UI_TAB=$tab xcrun simctl launch "$UDID" com.example.timemachine.app
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "screenshots/$tab.png"
+          done
+          SIMCTL_CHILD_TM_UI_TAB=explore SIMCTL_CHILD_TM_UI_PLACE=istanbul-hagia-sophia xcrun simctl launch --terminate-running-process "$UDID" com.example.timemachine.app
+          sleep 10
+          xcrun simctl io "$UDID" screenshot screenshots/place-detail.png
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-results
+          path: |
+            screenshots
+            build/xcodebuild.log
+          if-no-files-found: ignore

@@ -129,3 +129,25 @@ python3 tools/seed_authoring/build_seed.py && python3 tools/generate_seed_sql.py
 ```
 
 See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for licences, attribution and the API list.
+
+## Testing from Windows
+
+The iPhone app needs Xcode, which only runs on macOS, so it cannot be built or run on Windows.
+Two ways to check it from a Windows PC:
+
+**On GitHub's Macs (builds and runs the real app).** Push the repository to GitHub. The workflow
+in `.github/workflows/ci.yml` runs on every push: it builds the app, runs its tests in an iPhone
+simulator, and takes screenshots of each tab and a place page. Open the repository on github.com
+→ **Actions** → the latest run → download **ios-results** (screenshots and the build log).
+macOS runners are free for public repositories; private repositories use your Actions minutes
+(macOS minutes count 10×).
+
+**On your PC (logic, data and database).** Install Docker Desktop, start it, then in PowerShell
+from the repository folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\test-windows.ps1
+```
+
+To see the app on a real iPhone without a Mac you need a cloud Mac (e.g. a rented macOS machine)
+or TestFlight, which also requires an Apple Developer Program membership.

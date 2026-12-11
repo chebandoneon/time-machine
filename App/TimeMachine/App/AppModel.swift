@@ -81,9 +81,26 @@ final class AppModel {
             searchIndex = SearchIndex(cities: d.cities, places: d.places, events: d.events)
             filter.includeUncertainDates = preferences.showUncertainDates
             loadState = .loaded
+            applyLaunchOverrides()
         } catch {
             loadState = .failed(error.localizedDescription)
         }
+    }
+
+    /// Debug builds only: lets CI open a given tab or place at launch to take screenshots
+    /// (TM_UI_TAB=explore|timeline|discover|compare|profile, TM_UI_PLACE=<place id>).
+    private func applyLaunchOverrides() {
+        #if DEBUG
+        let env = ProcessInfo.processInfo.environment
+        switch env["TM_UI_TAB"] {
+        case "timeline": selectedTab = .timeline
+        case "discover": selectedTab = .discover
+        case "compare": selectedTab = .compare
+        case "profile": selectedTab = .profile
+        default: break
+        }
+        if let id = env["TM_UI_PLACE"], let place = placesById[id] { presentedPlace = place }
+        #endif
     }
 
     // MARK: Derived data
