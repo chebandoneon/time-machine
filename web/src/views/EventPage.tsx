@@ -1,5 +1,6 @@
-import { CalendarClock, MapPin, MessageCircleQuestion } from "lucide-react";
-import { useEffect } from "react";
+import { CalendarClock, Flag, MapPin, MessageCircleQuestion } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ReportSheet } from "../ui/sheets";
 import { assessEvent } from "../core/confidence";
 import { formatDate, formatRange } from "../core/dates";
 import { LOCATION_EXPLANATION } from "../core/model";
@@ -12,6 +13,7 @@ import { ConfidenceMeter, Empty, EvidenceBadge, Page, ProvenanceTag, Section, So
 export function EventPage({ id }: { id: string }) {
   const app = useApp();
   const event = app.eventsById.get(id);
+  const [reporting, setReporting] = useState(false);
   useEffect(() => {
     if (event) app.recordVisit({ kind: "event", id: event.id, title: event.title, year: event.date.start.y });
   }, [event?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -49,6 +51,8 @@ export function EventPage({ id }: { id: string }) {
         </div>
       </Section>
       <Section title={`Sources (${event.sources.length})`}><SourceList sources={event.sources} /></Section>
+      <div className="btn-row" style={{ marginTop: 24 }}><button className="btn small" onClick={() => setReporting(true)}><Flag size={14} />Report a problem</button></div>
+      <ReportSheet open={reporting} onClose={() => setReporting(false)} kind="event" id={event.id} title={event.title} />
     </Page>
   );
 }

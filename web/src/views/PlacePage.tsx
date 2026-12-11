@@ -1,4 +1,5 @@
-import { Bookmark, BookmarkCheck, CalendarClock, MapPin, MessageCircleQuestion, Share2, SplitSquareHorizontal, AlertTriangle } from "lucide-react";
+import { Bookmark, BookmarkCheck, CalendarClock, MapPin, MessageCircleQuestion, Share2, SplitSquareHorizontal, AlertTriangle, FolderPlus, Flag } from "lucide-react";
+import { CollectionPicker, ReportSheet } from "../ui/sheets";
 import { useEffect, useMemo, useState } from "react";
 import { assessPlace } from "../core/confidence";
 import { contains, formatDate, formatRange, formatYear } from "../core/dates";
@@ -16,6 +17,7 @@ export function PlacePage({ id }: { id: string }) {
   const place = app.placesById.get(id);
   const { summary, image } = useWikipedia(place?.wikipedia ?? null);
   const [shareNote, setShareNote] = useState("");
+  const [sheet, setSheet] = useState<"collect" | "report" | null>(null);
 
   useEffect(() => {
     if (place) app.recordVisit({ kind: "place", id: place.id, title: place.name, year: app.year });
@@ -88,6 +90,7 @@ export function PlacePage({ id }: { id: string }) {
           <button className="btn primary" onClick={() => navigate(`${href("explore")}?place=${encodeURIComponent(place.id)}&year=${itsTime}&t=${Date.now()}`)}><MapPin size={16} />Show in its time</button>
           <a className="btn" href={`${href("ask")}?place=${encodeURIComponent(place.id)}`}><MessageCircleQuestion size={16} />Ask</a>
           <a className="btn" href={`${href("compare")}?place=${encodeURIComponent(place.id)}`}><SplitSquareHorizontal size={16} />Compare</a>
+          <button className="btn" onClick={() => setSheet("collect")}><FolderPlus size={16} />Collect{app.collections.some((c) => c.placeIds.includes(place.id)) ? "ed" : ""}</button>
         </div>
 
         <p className="prose" style={{ marginTop: 20 }}>{place.summary}</p>
@@ -148,7 +151,12 @@ export function PlacePage({ id }: { id: string }) {
       <Section title={`Sources (${place.sources.length})`}><SourceList sources={place.sources} /></Section>
 
       {related.length > 0 && <Section title="Related places"><ul className="list">{related.map((p) => <li key={p.id}><PlaceRow place={p} /></li>)}</ul></Section>}
-      <p className="tiny faint" style={{ marginTop: 24 }}>Year on the map: {yearLabel(year)}. Record id: {place.id}</p>
+      <div className="btn-row" style={{ marginTop: 24 }}>
+        <button className="btn small" onClick={() => setSheet("report")}><Flag size={14} />Report a problem</button>
+      </div>
+      <p className="tiny faint" style={{ marginTop: 12 }}>Year on the map: {yearLabel(year)}. Record id: {place.id}</p>
+      <CollectionPicker open={sheet === "collect"} onClose={() => setSheet(null)} placeId={place.id} placeName={place.name} />
+      <ReportSheet open={sheet === "report"} onClose={() => setSheet(null)} kind="place" id={place.id} title={place.name} />
     </Page>
   );
 }

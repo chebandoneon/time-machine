@@ -34,7 +34,7 @@ export function EventIcon({ event, size = 36 }: { event: HistoricalEvent; size?:
   );
 }
 
-export function PlaceRow({ place, detail, cityName }: { place: Place; detail?: string; cityName?: string | null }) {
+export function PlaceRow({ place, detail, cityName, badge = true }: { place: Place; detail?: string; cityName?: string | null; badge?: boolean }) {
   return (
     <a className="list-item" href={href("place", place.id)}>
       <PlaceIcon place={place} />
@@ -42,7 +42,7 @@ export function PlaceRow({ place, detail, cityName }: { place: Place; detail?: s
         <div className="title ellipsis">{place.name}</div>
         <div className="small muted ellipsis">{detail ?? [formatRange(place.existence), cityName ?? CATEGORY_NAMES[place.category]].filter(Boolean).join(" · ")}</div>
       </div>
-      <EvidenceBadge evidence={place.evidence} compact />
+      {badge && <EvidenceBadge evidence={place.evidence} compact />}
     </a>
   );
 }
@@ -74,8 +74,10 @@ export function LinkRow({ to, title, subtitle, icon }: { to: string; title: stri
  * Year control: a continuous slider on a non-linear scale (3000 BCE … today) plus the quick-jump
  * stops from the specification. `allowAll` adds an "All periods" choice (year = null).
  */
-export function TimeSlider({ year, onChange, dataset, allowAll = false, compact = false }: {
+export function TimeSlider({ year, onChange, dataset, allowAll = false, compact = false, extra, below }: {
   year: number | null; onChange: (y: number | null) => void; dataset: Dataset; allowAll?: boolean; compact?: boolean;
+  /** Controls placed beside the year (e.g. play). */ extra?: React.ReactNode;
+  /** A line under the era label (e.g. what changed). */ below?: React.ReactNode;
 }) {
   const scale = useMemo(() => TimeScale.global(), []);
   const stops = useMemo(() => cityStops(), []);
@@ -87,7 +89,9 @@ export function TimeSlider({ year, onChange, dataset, allowAll = false, compact 
         <div className="grow">
           <div className="year-display" aria-live="polite">{yearLabel(year)}</div>
           {!compact && <div className="era ellipsis">{year === null ? "Showing every record regardless of date" : era ? era.name : " "}</div>}
+          {below}
         </div>
+        {extra}
         {allowAll && (
           <button className="chip" aria-pressed={year === null} onClick={() => onChange(year === null ? scale.snapped(scale.yearAt(pos)) : null)}>All</button>
         )}

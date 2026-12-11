@@ -1,6 +1,7 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { nowYear } from "../core/dates";
 import { expired, Visit } from "../core/history";
+import * as C from "../core/collections";
 import { City, Dataset, decodeDataset, HistoricalEvent, mergeDatasets, Place } from "../core/model";
 import { Filter, defaultFilter } from "../core/query";
 import { SearchIndex } from "../core/search";
@@ -28,7 +29,7 @@ const DEFAULT_PREFS: Preferences = {
 
 export interface SavedPlace { placeId: string; name: string; cityName: string | null; savedAt: number }
 
-const KEYS = { prefs: "tm.preferences.v1", saved: "tm.saved.v1", visits: "tm.visits.v1", view: "tm.view.v1" };
+const KEYS = { prefs: "tm.preferences.v1", saved: "tm.saved.v1", visits: "tm.visits.v1", view: "tm.view.v1", collections: "tm.collections.v1" };
 
 function load<T>(key: string, fallback: T): T {
   try {
@@ -84,6 +85,15 @@ interface AppState {
   recordVisit: (v: Omit<Visit, "at">) => void;
   clearHistory: () => void;
 
+  collections: C.UserCollection[];
+  /** Returns the new collection's id. */
+  createCollection: (name: string, placeIds?: string[]) => string;
+  renameCollection: (id: string, name: string) => void;
+  deleteCollection: (id: string) => void;
+  togglePlaceInCollection: (id: string, placeId: string) => void;
+  movePlaceInCollection: (id: string, placeId: string, delta: -1 | 1) => void;
+  clearCollections: () => void;
+
   wikimedia: WikimediaService;
   cityName: (cityId: string | null) => string | null;
 }
@@ -110,6 +120,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [filter, setFilter] = useState<Filter>(defaultFilter());
   const [prefs, setPrefsState] = useState<Preferences>(() => load(KEYS.prefs, DEFAULT_PREFS));
   const [saved, setSaved] = useState<SavedPlace[]>(() => loadArray(KEYS.saved));
+  const [collections, setCollections] = useState<C.UserCollection[]>(() => {
+    try { return C.sanitize(JSON.parse(localStorage.getItem(KEYS.collections) ?? "[]")); } catch { return []; }
+  });
   const [visits, setVisits] = useState<Visit[]>(() => {
     const all = loadArray<Visit>(KEYS.visits);
     const old = new Set(expired(all, load(KEYS.prefs, DEFAULT_PREFS).historyRetentionDays));
@@ -141,6 +154,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => store(KEYS.prefs, prefs), [prefs]);
   useEffect(() => store(KEYS.saved, saved), [saved]);
   useEffect(() => store(KEYS.visits, visits.slice(-500)), [visits]);
+  useEffect(() => store(KEYS.collections, collections), [collections]);
   useEffect(() => store(KEYS.view, { cityId, year }), [cityId, year]);
   useEffect(() => {
     const old = new Set(expired(visits, prefs.historyRetentionDays));
@@ -175,6 +189,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     visits,
     recordVisit: (v) => setVisits((vs) => [...vs, { ...v, at: Date.now() }]),
     clearHistory: () => setVisits([]),
+    collections,
+    createCollection: (name, placeIds = []) => {
+      const id = C.newId();
+      setCollections((l) => C.createCollection(l, name, placeIds, Date.now(), id));
+      return id;
+    },
+    renameCollection: (id, name) => setCollections((l) => C.renameCollection(l, id, name)),
+    deleteCollection: (id) => setCollections((l) => C.deleteCollection(l, id)),
+    togglePlaceInCollection: (id, placeId) => setCollections((l) => C.togglePlace(l, id, placeId)),
+    movePlaceInCollection: (id, placeId, delta) => setCollections((l) => C.movePlace(l, id, placeId, delta)),
+    clearCollections: () => setCollections([]),
     wikimedia, cityName,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

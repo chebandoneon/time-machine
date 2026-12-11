@@ -1,4 +1,6 @@
-import { Ghost, Library } from "lucide-react";
+import { Footprints, Ghost, Library } from "lucide-react";
+import { navigate } from "../state/router";
+import { tourLink } from "./MyCollections";
 import { useMemo } from "react";
 import { CATEGORY_NAMES, PLACE_CATEGORIES, PlaceCategory, allCategories } from "../core/model";
 import { href } from "../state/router";
@@ -70,6 +72,7 @@ export function CollectionPage({ id }: { id: string }) {
       <div className="overline">{col.theme}</div>
       <h1>{col.title}</h1>
       <p className="muted">{col.subtitle}</p>
+      <div className="btn-row"><button className="btn primary" onClick={() => navigate(tourLink(`collection:${col.id}`))}><Footprints size={16} />Tour on the map</button></div>
       <ol className="list" style={{ marginTop: 16 }}>
         {col.items.map((it, i) => {
           const p = it.kind === "place" ? placesById.get(it.id) : undefined;

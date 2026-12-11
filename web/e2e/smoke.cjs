@@ -187,6 +187,77 @@ const check = (cond, msg) => { console.log(`${cond ? "PASS" : "FAIL"}  ${msg}`);
   await p2.waitForSelector(".explore-bottom");
   check(p2.url().includes("#/explore"), "direct link: back falls back to the map");
 
+  // ── Additional features ──────────────────────────────────────────────
+  // Personal collection: create from a place page, add a second place, reorder, tour, share link
+  await page.goto(`${base}#/place/rome-colosseum`);
+  await page.getByRole("button", { name: /^Collect/ }).click();
+  await page.getByRole("textbox", { name: "New collection name" }).fill("Rome in a day");
+  await page.getByRole("button", { name: "Create" }).click();
+  check(await page.locator(".sheet").getByText("Rome in a day").isVisible(), "collection created from a place page");
+  await page.getByRole("button", { name: "Close" }).click();
+  await page.goto(`${base}#/place/rome-pantheon`);
+  await page.getByRole("button", { name: /^Collect/ }).click();
+  await page.locator(".sheet .list-item", { hasText: "Rome in a day" }).click();
+  await page.getByRole("button", { name: "Close" }).click();
+  await page.goto(`${base}#/profile`);
+  await page.locator("a", { hasText: "Rome in a day" }).click();
+  await page.waitForSelector("h1:has-text('Rome in a day')");
+  check((await page.locator(".page-body ol.list > li").count()) === 2, "collection has two stops");
+  await page.getByRole("button", { name: "Move Pantheon up" }).click();
+  check(/Pantheon/.test(await page.locator(".page-body ol.list > li").first().innerText()), "stops can be reordered");
+  await page.screenshot({ path: `${shots}/14-my-collection.png` });
+  await page.getByRole("button", { name: "Tour on the map" }).click();
+  await page.waitForSelector("[aria-label='Tour']");
+  const tourText = await page.locator("[aria-label='Tour']").innerText();
+  check(/stop 1 of 2/i.test(tourText) && /Rome in a day/.test(tourText), "tour starts on the map");
+  check((await page.locator(".tm-num").count()) === 2, "tour stops are numbered");
+  check((await page.locator(".leaflet-overlay-pane path").count()) >= 1, "tour route drawn");
+  await page.getByRole("button", { name: "Next stop" }).click();
+  check(/stop 2 of 2/i.test(await page.locator("[aria-label='Tour']").innerText()) && /from the previous stop/.test(await page.locator("[aria-label='Tour']").innerText()), "next stop shows distance");
+  await page.screenshot({ path: `${shots}/15-tour.png` });
+  await page.getByRole("button", { name: "End tour" }).click();
+  check((await page.locator("[aria-label='Tour']").count()) === 0, "tour ends");
+
+  // Shared collection link opens and can be saved
+  await page.goto(`${base}#/shared?name=${encodeURIComponent("Sofia walk")}&ids=sofia-rotunda,sofia-st-sofia,not-a-place`);
+  await page.waitForSelector("h1:has-text('Sofia walk')");
+  check(/1 not found/.test(await page.locator(".page-body").innerText()), "shared link reports unknown ids honestly");
+  await page.getByRole("button", { name: "Save to my collections" }).click();
+  await page.waitForSelector("h1:has-text('Sofia walk')");
+  check(page.url().includes("#/my/"), "shared collection saved to this device");
+
+  // Editorial collection tour
+  await page.goto(`${base}#/discover`);
+  await page.locator("a[href^='#/collection/']").first().click();
+  await page.getByRole("button", { name: "Tour on the map" }).click();
+  await page.waitForSelector("[aria-label='Tour']");
+  check(true, "editorial collection opens as a tour");
+  await page.getByRole("button", { name: "End tour" }).click();
+
+  // Shareable map view: link with city + year opens that view
+  await page.goto(`${base}#/explore?city=istanbul&year=1500`);
+  await page.waitForFunction(() => location.hash === "#/explore");
+  check(/1500/.test(await page.locator(".year-display").innerText()) && await page.getByRole("group", { name: "Cities" }).getByRole("button", { name: /Istanbul/ }).getAttribute("aria-pressed") === "true", "shared map link opens Istanbul in 1500");
+
+  // Play through time and the change summary
+  await page.getByRole("button", { name: "Play through time" }).click();
+  await page.waitForFunction(() => !/1500/.test(document.querySelector(".year-display").textContent), null, { timeout: 5000 });
+  check(true, "play advances the year");
+  await page.getByRole("button", { name: "Pause" }).click();
+  check(await page.locator(".change-line").isVisible() && /appeared/.test(await page.locator(".change-line").innerText()), `change summary: ${await page.locator(".change-line").innerText().catch(() => "")}`);
+  await page.screenshot({ path: `${shots}/16-play.png` });
+
+  // Report a problem (no target configured → copy)
+  await page.goto(`${base}#/place/rome-forum`);
+  await page.getByRole("button", { name: "Report a problem" }).click();
+  await page.getByRole("combobox", { name: "What is wrong?" }).selectOption("wrong_date");
+  await page.getByRole("textbox", { name: /Details/ }).fill("Test report");
+  await page.locator(".sheet summary").click();
+  const preview = await page.locator(".sheet pre").innerText();
+  check(/rome-forum/.test(preview) && /Wrong or imprecise date/.test(preview) && /Test report/.test(preview), "report preview contains record, reason and details");
+  await page.screenshot({ path: `${shots}/17-report.png` });
+  await page.getByRole("button", { name: "Close" }).click();
+
   // Dark mode
   const dark = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: "dark" });
   await dark.route("**/*", (r) => (new URL(r.request().url()).hostname === "localhost" ? r.continue() : r.abort()));

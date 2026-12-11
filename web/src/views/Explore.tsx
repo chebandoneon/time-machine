@@ -1,15 +1,19 @@
 import type L from "leaflet";
-import { ArrowRight, Filter as FilterIcon, Layers, LocateFixed, MessageCircleQuestion, Search, X, Globe2, AlertTriangle } from "lucide-react";
+import { ArrowRight, Filter as FilterIcon, Layers, LocateFixed, MessageCircleQuestion, Search, X, Globe2, AlertTriangle, Play, Pause, Share2, ChevronLeft, ChevronRight, Footprints } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatDate, formatRange, formatYear } from "../core/dates";
 import { formatDistance } from "../core/geo";
 import {
   CATEGORY_NAMES, cityControlInYear, cityNameInYear, Coordinate, Evidence, EVIDENCE_NAMES, PLACE_CATEGORIES, PlaceCategory,
 } from "../core/model";
-import { activeConstraintCount, eventCoordinate, matchesEvent, placesNear, snapshots, temporalStatus } from "../core/query";
+import { activeConstraintCount, activePhase, comparePeriods, eventCoordinate, matchesEvent, placesNear, Snapshot, snapshots, temporalStatus } from "../core/query";
+import { absoluteURL, mapViewHash, parseYearParam } from "../core/links";
+import { buildTour, Tour, walkingMinutes } from "../core/tour";
+import { cityStops } from "../core/timescale";
 import { hitId, hitTitle } from "../core/search";
 import { NearbyItem } from "../core/wikimedia";
 import { href, navigate } from "../state/router";
+import { distance } from "../core/geo";
 import { useApp } from "../state/store";
 import { EventIcon, PlaceIcon, TimeSlider, yearLabel } from "../ui/common";
 import { CATEGORY_ICON } from "../ui/icons";
@@ -39,27 +43,109 @@ export function Explore({ visible, params }: { visible: boolean; params: URLSear
     setFly((f) => ({ center: city.coordinate, zoom: zoomFor(city.viewSpanMeters, city.coordinate.latitude), key: f.key + 1 }));
   }, [app.focusRequest]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Deep link: #/explore?place=<id>&year=<y>&t=<nonce>
-  const placeParam = params.get("place"), yearParam = params.get("year"), nonce = params.get("t");
+  const [tour, setTour] = useState<{ tour: Tour; index: number } | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [toast, setToast] = useState("");
+  const flash = (msg: string) => { setToast(msg); window.setTimeout(() => setToast(""), 2500); };
+
+  // Deep links: #/explore?city=<id>&year=<y|all>&place=<id>&tour=<collection:id|mine:id>&t=<nonce>.
+  // Once applied, the address goes back to plain #/explore so later changes are not undone by a reload.
+  const cityParam = params.get("city"), placeParam = params.get("place"), yearParam = params.get("year"), tourParam = params.get("tour"), nonce = params.get("t");
   useEffect(() => {
-    if (yearParam !== null && yearParam !== "" && Number.isFinite(Number(yearParam))) setYear(Number(yearParam));
+    if (!dataset || (!cityParam && !placeParam && yearParam === null && !tourParam)) return;
+    const y = parseYearParam(yearParam);
+    if (y !== undefined) setYear(y);
+    const c = cityParam ? cities.find((x) => x.id === cityParam) : undefined;
     const p = placeParam ? placesById.get(placeParam) : undefined;
+    if (c && !p) { app.selectCity(c.id); setSelection(null); }
     if (p) {
       if (p.cityId) app.selectCity(p.cityId, false);
       setSelection({ kind: "place", id: p.id });
       setFly((f) => ({ center: p.coordinate, zoom: 16, key: f.key + 1 }));
     }
-  }, [placeParam, yearParam, nonce, placesById]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (tourParam) {
+      const t = buildTour(tourParam, dataset, app.collections);
+      if (t && t.stops.length) startTour(t);
+      else flash("That tour has no stops with a known location.");
+    }
+    navigate(href("explore"), true);
+  }, [cityParam, placeParam, yearParam, tourParam, nonce, dataset]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const shown = useMemo(() => (dataset ? snapshots(dataset.places, effectiveFilter) : []), [dataset, effectiveFilter]);
+  const startTour = (t: Tour) => {
+    setTour({ tour: t, index: 0 });
+    setPlaying(false);
+    const lats = t.stops.map((s) => s.coordinate.latitude), lons = t.stops.map((s) => s.coordinate.longitude);
+    const center = { latitude: (Math.min(...lats) + Math.max(...lats)) / 2, longitude: (Math.min(...lons) + Math.max(...lons)) / 2 };
+    const span = Math.max(600, ...t.stops.map((s) => distance(center, s.coordinate) * 2.6));
+    setFly((f) => ({ center, zoom: zoomFor(span, center.latitude), key: f.key + 1 }));
+    const first = t.stops[0];
+    setSelection({ kind: first.kind, id: first.id });
+    const firstCity = first.place?.cityId ?? first.event?.cityId;
+    if (firstCity) app.selectCity(firstCity, false);
+  };
+  const goToStop = (index: number) => {
+    if (!tour) return;
+    const st = tour.tour.stops[index];
+    setTour({ ...tour, index });
+    setSelection({ kind: st.kind, id: st.id });
+    setFly((f) => ({ center: st.coordinate, zoom: 16, key: f.key + 1 }));
+  };
+
+  // Play through time: step through the quick-jump years.
+  useEffect(() => {
+    if (!playing) return;
+    const stops = cityStops();
+    const id = window.setInterval(() => {
+      const next = stops.find((s) => year === null || s > year);
+      if (next === undefined) { setPlaying(false); return; }
+      setYear(next);
+    }, 1800);
+    return () => window.clearInterval(id);
+  }, [playing, year]); // eslint-disable-line react-hooks/exhaustive-deps
+  const togglePlay = () => {
+    if (playing) { setPlaying(false); return; }
+    const stops = cityStops();
+    if (year === null || year >= stops[stops.length - 1]) setYear(stops[0]);
+    setPlaying(true);
+  };
+
+  // What changed in the selected city between the previous year and this one.
+  const prevYear = useRef<number | null>(year);
+  const [change, setChange] = useState<{ from: number; to: number; appeared: number; disappeared: number } | null>(null);
+  useEffect(() => {
+    const from = prevYear.current;
+    prevYear.current = year;
+    if (!dataset || !city || from === null || year === null || from === year) { if (year === null) setChange(null); return; }
+    const r = comparePeriods(dataset.places.filter((p) => p.cityId === city.id), from, year);
+    setChange({ from: r.earlierYear, to: r.laterYear, appeared: r.appeared.length, disappeared: r.disappeared.length });
+  }, [year, city?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const shareView = async () => {
+    const url = absoluteURL(mapViewHash({ cityId: city?.id ?? null, year, placeId: selection?.kind === "place" ? selection.id : null }));
+    try {
+      if (navigator.share) { await navigator.share({ title: "TIME MACHINE", url }); return; }
+      await navigator.clipboard.writeText(url);
+      flash("Link to this view copied");
+    } catch (e) { if ((e as DOMException)?.name !== "AbortError") flash("Could not share; copy the address from the browser bar."); }
+  };
+
+  const shown = useMemo<Snapshot[]>(() => {
+    if (!dataset) return [];
+    if (!tour) return snapshots(dataset.places, effectiveFilter);
+    // On a tour every stop stays on the map; stops that did not exist in the selected year are faded.
+    return tour.tour.stops.flatMap((st) => st.place ? [{ place: st.place, status: year === null ? "present" as const : temporalStatus(st.place.existence, year), phase: year === null ? null : activePhase(st.place, year) }] : []);
+  }, [dataset, effectiveFilter, tour, year]);
+  const route = useMemo(() => tour?.tour.stops.map((s) => s.coordinate), [tour?.tour]);
+  const stopNumbers = useMemo(() => tour ? new Map(tour.tour.stops.map((s, i) => [s.id, i + 1])) : undefined, [tour?.tour]);
   const eventPins = useMemo<MapEventPin[]>(() => {
+    if (tour) return tour.tour.stops.flatMap((s) => (s.event ? [{ event: s.event, coordinate: s.coordinate }] : []));
     if (!dataset || !prefs.showEvents) return [];
     return dataset.events.filter((e) => matchesEvent(effectiveFilter, e, prefs.eventWindowYears)).flatMap((event) => {
       // Events at a place already on the map would sit on top of its marker; offset them slightly.
       const c = eventCoordinate(event, placesById);
       return c ? [{ event, coordinate: event.coordinate ? c : { latitude: c.latitude + 0.0004, longitude: c.longitude + 0.0004 } }] : [];
     });
-  }, [dataset, effectiveFilter, prefs.showEvents, prefs.eventWindowYears, placesById]);
+  }, [dataset, effectiveFilter, prefs.showEvents, prefs.eventWindowYears, placesById, tour]);
 
   const onSelectPlace = useCallback((id: string) => setSelection({ kind: "place", id }), []);
   const onSelectEvent = useCallback((id: string) => setSelection({ kind: "event", id }), []);
@@ -75,6 +161,7 @@ export function Explore({ visible, params }: { visible: boolean; params: URLSear
         center={fly.center} zoom={fly.zoom} flyKey={fly.key} layer={prefs.mapLayer} snapshots={shown} events={eventPins}
         showUncertainty={prefs.showUncertaintyCircles} selectedId={selection?.kind === "place" ? selection.id : null}
         userLocation={userLocation} onSelectPlace={onSelectPlace} onSelectEvent={onSelectEvent} onMapTap={onMapTap}
+        route={route} stopNumbers={stopNumbers} flyOffsetY={tour || selection ? 150 : 90}
         visible={visible} mapRef={mapRef}
       />
 
@@ -98,11 +185,44 @@ export function Explore({ visible, params }: { visible: boolean; params: URLSear
       <div className="explore-fabs" style={{ top: "calc(112px + var(--safe-t))" }}>
         <button className="fab" onClick={() => setSheet("layers")} aria-label="Map layers"><Layers size={20} /></button>
         <button className="fab" onClick={() => setSheet("nearby")} aria-label="What stood here?"><LocateFixed size={20} /></button>
+        <button className="fab" onClick={shareView} aria-label="Share this view"><Share2 size={20} /></button>
         <a className="fab" href={href("ask") + (selection?.kind === "place" ? `?place=${encodeURIComponent(selection.id)}` : "")} aria-label="Ask the historian"><MessageCircleQuestion size={20} /></a>
       </div>
 
+      {toast && <div className="toast" role="status">{toast}</div>}
       <div className="explore-bottom">
-        {selection?.kind === "place" && placesById.get(selection.id) && (() => {
+        {tour && (() => {
+          const t = tour.tour, i = tour.index, st = t.stops[i];
+          return (
+            <div className="panel" aria-label="Tour">
+              <div className="row spread gap8">
+                <div className="grow">
+                  <div className="overline" style={{ marginBottom: 2 }}><Footprints size={12} /> Tour · stop {i + 1} of {t.stops.length}</div>
+                  <h3 className="ellipsis">{t.title}</h3>
+                </div>
+                <button className="icon-btn" style={{ width: 32, height: 32 }} onClick={() => { setTour(null); setSelection(null); }} aria-label="End tour"><X size={18} /></button>
+              </div>
+              <div className="small muted" style={{ marginTop: 4 }}>
+                {i > 0 ? `${formatDistance(t.legs[i - 1])} from the previous stop · ` : ""}
+                {t.stops.length > 1 ? `${formatDistance(t.totalMeters)} in all${t.walkable ? `, about ${walkingMinutes(t.totalMeters)} min on foot` : ""}` : "One stop"}
+              </div>
+              <div className="tiny faint">Straight-line distances; real routes are longer.{t.skipped ? ` ${t.skipped} stop(s) without a known location are left out.` : ""}</div>
+              <div className="row gap8" style={{ marginTop: 8 }}>
+                {st.place ? <PlaceIcon place={st.place} size={30} /> : st.event ? <EventIcon event={st.event} size={30} /> : null}
+                <div className="grow"><b>{st.title}</b>
+                  <div className="small muted">{st.place ? (year === null ? formatRange(st.place.existence) : ({ present: `Standing in ${formatYear(year)}`, uncertain: `Uncertain in ${formatYear(year)}`, not_yet: `Not yet built in ${formatYear(year)}`, gone: `Gone by ${formatYear(year)}` } as const)[temporalStatus(st.place.existence, year)]) : st.event ? formatDate(st.event.date.start) : ""}</div>
+                </div>
+              </div>
+              {st.note && <div className="small" style={{ marginTop: 4 }}>{st.note}</div>}
+              <div className="btn-row" style={{ marginTop: 8 }}>
+                <button className="btn small" onClick={() => goToStop(i - 1)} disabled={i === 0} aria-label="Previous stop"><ChevronLeft size={16} />Prev</button>
+                <a className="btn small" href={href(st.kind, st.id)}>Details</a>
+                <button className="btn small primary" onClick={() => goToStop(i + 1)} disabled={i === t.stops.length - 1} aria-label="Next stop">Next<ChevronRight size={16} /></button>
+              </div>
+            </div>
+          );
+        })()}
+        {!tour && selection?.kind === "place" && placesById.get(selection.id) && (() => {
           const p = placesById.get(selection.id)!;
           const status = year === null ? null : temporalStatus(p.existence, year);
           const statusText = year === null ? formatRange(p.existence)
@@ -129,7 +249,7 @@ export function Explore({ visible, params }: { visible: boolean; params: URLSear
             </div>
           );
         })()}
-        {selection?.kind === "event" && eventsById.get(selection.id) && (() => {
+        {!tour && selection?.kind === "event" && eventsById.get(selection.id) && (() => {
           const e = eventsById.get(selection.id)!;
           return (
             <div className="panel">
@@ -147,13 +267,19 @@ export function Explore({ visible, params }: { visible: boolean; params: URLSear
           );
         })()}
         <div className="panel">
-          {city && !selection && (
+          {city && !selection && !tour && (
             <div className="small" style={{ marginBottom: 6 }}>
               <CityLine />
               <div className="faint tiny">{inCity} {inCity === 1 ? "place" : "places"} shown in {city.name}{constraints ? " (filtered)" : ""}</div>
             </div>
           )}
-          <TimeSlider year={year} onChange={setYear} dataset={dataset} allowAll compact={!!selection} />
+          <TimeSlider year={year} onChange={(y) => { setPlaying(false); setYear(y); }} dataset={dataset} allowAll compact={!!selection || !!tour}
+            below={!selection && change && city ? (
+              <div className="change-line" aria-live="polite">
+                {formatYear(change.from)} → {formatYear(change.to)} in {city.name}: <b className="up">+{change.appeared}</b> appeared, <b className="down">−{change.disappeared}</b> gone
+              </div>
+            ) : null}
+            extra={<button className="chip" onClick={togglePlay} aria-label={playing ? "Pause" : "Play through time"} aria-pressed={playing}>{playing ? <Pause size={15} /> : <Play size={15} />}</button>} />
         </div>
       </div>
 

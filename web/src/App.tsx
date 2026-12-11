@@ -11,6 +11,7 @@ import { Compare } from "./views/Compare";
 import { Ask } from "./views/Ask";
 import { Profile } from "./views/Profile";
 import { About } from "./views/About";
+import { MyCollectionPage, SharedCollectionPage } from "./views/MyCollections";
 
 const TABS = [
   { id: "explore", label: "Explore", Icon: MapIcon },
@@ -19,6 +20,9 @@ const TABS = [
   { id: "compare", label: "Compare", Icon: SplitSquareHorizontal },
   { id: "profile", label: "Profile", Icon: UserRound },
 ] as const;
+
+// Explore stays mounted under every page; it must only read the parameters of its own links.
+const NO_PARAMS = new URLSearchParams();
 
 export function App() {
   const { load, retry } = useApp();
@@ -49,6 +53,8 @@ export function App() {
     case "category": overlay = <CategoryPage id={id} />; break;
     case "ask": overlay = <Ask params={route.params} />; break;
     case "about": overlay = <About />; break;
+    case "my": overlay = <MyCollectionPage id={id} />; break;
+    case "shared": overlay = <SharedCollectionPage params={route.params} />; break;
   }
   const tab = TABS.some((t) => t.id === head) ? head : overlay ? null : "explore";
   const exploreVisible = tab === "explore" && !overlay;
@@ -57,7 +63,7 @@ export function App() {
     <div className="app">
       <div className="screen">
         <div style={{ display: exploreVisible ? "block" : "none", height: "100%" }}>
-          <Explore visible={exploreVisible} params={route.params} />
+          <Explore visible={exploreVisible} params={head === "explore" ? route.params : NO_PARAMS} />
         </div>
         {!overlay && tab !== "explore" && (
           <div className="scroll" key={tab}>

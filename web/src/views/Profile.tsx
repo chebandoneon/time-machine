@@ -1,4 +1,5 @@
-import { Bookmark, Clock, Database, Info, ShieldCheck, Trash2, HardDriveDownload } from "lucide-react";
+import { Bookmark, Clock, Database, Info, ShieldCheck, Trash2, HardDriveDownload, FolderPlus, Library } from "lucide-react";
+import { navigate } from "../state/router";
 import { useEffect, useMemo, useState } from "react";
 import { formatYear } from "../core/dates";
 import { categoryCounts, recents } from "../core/history";
@@ -69,6 +70,18 @@ export function Profile() {
         )}
       </Section>
 
+      <Section title={`My collections (${app.collections.length})`}>
+        {app.collections.length > 0 && (
+          <ul className="list" style={{ marginBottom: 10 }}>
+            {app.collections.map((c) => <li key={c.id}><LinkRow to={href("my", c.id)} title={c.name} subtitle={`${c.placeIds.length} ${c.placeIds.length === 1 ? "place" : "places"}`} icon={<Library size={20} className="faint" />} /></li>)}
+          </ul>
+        )}
+        <form className="row gap8" onSubmit={(e) => { e.preventDefault(); const f = e.currentTarget; const name = (f.elements.namedItem("name") as HTMLInputElement).value; if (name.trim()) { navigate(href("my", app.createCollection(name))); } }}>
+          <input className="input grow" name="name" placeholder="New collection, e.g. “Rome in a day”" aria-label="New collection name" maxLength={80} />
+          <button className="btn" type="submit"><FolderPlus size={16} />Create</button>
+        </form>
+      </Section>
+
       <Section title="Recently viewed">
         {recent.length === 0 ? <div className="card muted small"><Clock size={16} /> Places, events and cities you open appear here.</div> : (
           <ul className="list">
@@ -125,7 +138,7 @@ export function Profile() {
 
       <Section title="Privacy">
         <div className="card stack small">
-          <div className="row gap8"><ShieldCheck size={16} className="faint" /><div>No account, no tracking, no analytics. Saved places, history and preferences stay in this browser's storage. Your location is only used on the device when you tap “What stood here?”.</div></div>
+          <div className="row gap8"><ShieldCheck size={16} className="faint" /><div>No account, no tracking, no analytics. Saved places, collections, history and preferences stay in this browser's storage. Your location is only used on the device when you tap “What stood here?”.</div></div>
           <label className="field"><span>Keep viewing history</span>
             <select className="input" value={prefs.historyRetentionDays} onChange={(e) => setPrefs({ historyRetentionDays: Number(e.target.value) })}>
               <option value={0}>Until I clear it</option><option value={1}>1 day</option><option value={7}>7 days</option><option value={30}>30 days</option>
@@ -134,6 +147,7 @@ export function Profile() {
           <div className="btn-row">
             <button className="btn small danger" onClick={() => ask("history", app.clearHistory)}>{confirm === "history" ? "Tap again to clear history" : `Clear history (${app.visits.length})`}</button>
             <button className="btn small danger" onClick={() => ask("saved", app.clearSaved)} disabled={!app.saved.length}>{confirm === "saved" ? "Tap again to remove all" : "Remove saved places"}</button>
+            <button className="btn small danger" onClick={() => ask("collections", app.clearCollections)} disabled={!app.collections.length}>{confirm === "collections" ? "Tap again to delete all" : "Delete my collections"}</button>
             <button className="btn small danger" onClick={() => ask("all", () => { localStorage.clear(); if ("caches" in window) caches.keys().then((ks) => ks.forEach((k) => caches.delete(k))); location.reload(); })}>
               {confirm === "all" ? "Tap again to erase everything" : "Erase all local data"}</button>
           </div>

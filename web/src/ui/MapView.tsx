@@ -28,6 +28,12 @@ export interface MapViewProps {
   interactive?: boolean;
   visible?: boolean;
   className?: string;
+  /** Fly so the target sits this many pixels above the map's centre (bottom panels cover the rest). */
+  flyOffsetY?: number;
+  /** Tour route, drawn in order. */
+  route?: Coordinate[];
+  /** Tour stop numbers by place or event id. */
+  stopNumbers?: Map<string, number>;
   /** Receives the map instance (for "use map centre"). */
   mapRef?: React.MutableRefObject<L.Map | null>;
 }
@@ -74,8 +80,10 @@ export function MapView(props: MapViewProps) {
     if (props.flyKey === undefined || !m) return;
     // A hidden map (display: none) has no size; animating it yields NaN coordinates, so jump instead.
     const size = m.getSize();
-    if (size.x > 0 && size.y > 0) m.flyTo(ll(props.center), props.zoom, { duration: 0.8 });
-    else m.setView(ll(props.center), props.zoom, { animate: false });
+    let target = L.latLng(props.center.latitude, props.center.longitude);
+    if (props.flyOffsetY && size.y > 0) target = m.unproject(m.project(target, props.zoom).add([0, props.flyOffsetY]), props.zoom);
+    if (size.x > 0 && size.y > 0) m.flyTo(target, props.zoom, { duration: 0.8 });
+    else m.setView(target, props.zoom, { animate: false });
   }, [props.flyKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -85,23 +93,29 @@ export function MapView(props: MapViewProps) {
   useEffect(() => {
     const group = overlay.current; if (!group) return;
     group.clearLayers();
+    if (props.route && props.route.length > 1) {
+      L.polyline(props.route.map(ll), { color: "#8f5f24", weight: 4, opacity: 0.85, dashArray: "8 8", interactive: false }).addTo(group);
+    }
     for (const s of props.snapshots ?? []) {
       const p = s.place;
       const r = UNCERTAINTY_RADIUS[p.locationPrecision];
       if (props.showUncertainty && r > 0) {
         L.circle(ll(p.coordinate), { radius: r, color: categoryColor(p.category), weight: 1, opacity: 0.5, fillOpacity: 0.08, dashArray: "4 4", interactive: false }).addTo(group);
       }
-      const cls = ["tm-marker", s.status === "uncertain" ? "uncertain" : "", p.isLost ? "lost" : "", props.selectedId === p.id ? "selected" : ""].join(" ");
+      const absent = s.status === "not_yet" || s.status === "gone";
+      const cls = ["tm-marker", s.status === "uncertain" ? "uncertain" : "", absent ? "absent" : "", p.isLost ? "lost" : "", props.selectedId === p.id ? "selected" : ""].join(" ");
+      const n = props.stopNumbers?.get(p.id);
       const icon = L.divIcon({
         className: "", iconSize: [34, 34], iconAnchor: [4, 34],
-        html: `<div class="${cls}" style="--c:${categoryColor(p.category)}">${iconSVG(CATEGORY_ICON[p.category][1], 16)}</div>`,
+        html: `<div class="${cls}" style="--c:${categoryColor(p.category)}">${iconSVG(CATEGORY_ICON[p.category][1], 16)}${n ? `<span class="tm-num">${n}</span>` : ""}</div>`,
       });
       L.marker(ll(p.coordinate), { icon, title: p.name, alt: p.name, keyboard: true, riseOnHover: true, zIndexOffset: props.selectedId === p.id ? 1000 : 0 })
         .on("click", () => handlers.current.onSelectPlace?.(p.id))
         .addTo(group);
     }
     for (const { event, coordinate } of props.events ?? []) {
-      const icon = L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="tm-event">${iconSVG(EVENT_ICON[event.category][1], 14)}</div>` });
+      const n = props.stopNumbers?.get(event.id);
+      const icon = L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="tm-event">${iconSVG(EVENT_ICON[event.category][1], 14)}${n ? `<span class="tm-num">${n}</span>` : ""}</div>` });
       L.marker(ll(coordinate), { icon, title: event.title, alt: event.title, keyboard: true })
         .on("click", () => handlers.current.onSelectEvent?.(event.id))
         .addTo(group);
@@ -109,7 +123,7 @@ export function MapView(props: MapViewProps) {
     if (props.userLocation) {
       L.marker(ll(props.userLocation), { icon: L.divIcon({ className: "", iconSize: [18, 18], iconAnchor: [9, 9], html: '<div class="tm-me"></div>' }), interactive: false, title: "Your location" }).addTo(group);
     }
-  }, [props.snapshots, props.events, props.showUncertainty, props.selectedId, props.userLocation]);
+  }, [props.snapshots, props.events, props.showUncertainty, props.selectedId, props.userLocation, props.route, props.stopNumbers]);
 
   return (
     <>

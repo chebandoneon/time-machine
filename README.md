@@ -9,6 +9,21 @@ It is a static web app (a PWA): host the built folder anywhere, open the address
 and add it to the home screen. It then opens full-screen like an app and works offline with the
 curated records.
 
+## What it does
+
+- **Explore:** a map of what stood where in any year from 3000 BCE to today, with the city's
+  name and rulers for that year. Press play to step through the centuries and see what appeared
+  and what vanished.
+- **Place and event pages:** each with its history phase by phase, evidence label, sources, live
+  Wikipedia summary and a freely licensed photo.
+- **Timeline, Discover, Compare:** eras and civilizations, curated collections, two years side by
+  side, then-and-now photographs.
+- **Tours:** walk any collection stop by stop on the map, with the route and distances.
+- **Your collections:** group places, reorder them, tour them, share them as a link.
+- **Sharing:** links to any map view (city, year, place), place or collection.
+- **Ask the historian:** questions answered from the records, with citations.
+- **Report a problem:** on any place or event, to send a correction.
+
 > **Status: Phase 1.** The app is built and tested in a phone-sized browser. See
 > [docs/STATUS.md](docs/STATUS.md) for exactly what was verified and what still needs a real
 > network or your configuration.
@@ -58,6 +73,13 @@ On the phone, open the address, then:
 
 The first visit stores the app and the records on the phone, so it opens without a connection
 afterwards. Map tiles, Wikipedia summaries and photos need a connection.
+
+### Reports of problems (optional)
+
+"Report a problem" builds a report the user can copy. To let them open it directly as a GitHub
+issue (or any form that accepts `?title=&body=`), set `VITE_REPORT_ISSUE_URL`, e.g.
+`https://github.com/OWNER/REPO/issues/new`, as a build variable like the others. Only
+collaborators can open issues in a private repository.
 
 ### Map tiles
 
