@@ -1,0 +1,8 @@
+{"query": {"pages": [
+ {"title": "File:Old_view.jpg", "index": 1, "imageinfo": [{"url": "https://upload.wikimedia.org/x/Old_view.jpg",
+   "extmetadata": {"LicenseShortName": {"value": "Public domain"}, "DateTimeOriginal": {"value": "1895-06-01"}, "Artist": {"value": "Unknown"}}}]},
+ {"title": "File:New_view.jpg", "index": 2, "imageinfo": [{"url": "https://upload.wikimedia.org/x/New_view.jpg",
+   "extmetadata": {"LicenseShortName": {"value": "CC BY 4.0"}, "DateTimeOriginal": {"value": "circa 2019"}}}]},
+ {"title": "File:Restricted.jpg", "index": 3, "imageinfo": [{"url": "https://upload.wikimedia.org/x/Restricted.jpg",
+   "extmetadata": {"LicenseShortName": {"value": "CC BY-NC-ND 3.0"}}}]}
+]}}

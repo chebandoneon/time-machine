@@ -37,6 +37,16 @@ final class ParsingTests: XCTestCase {
         XCTAssertFalse(info.attributionRequired)
     }
 
+    func testCommonsSearchListAndYears() throws {
+        let list = try WikimediaService.parseImageInfoList(fixture("commons_search"))
+        XCTAssertEqual(list.count, 3)
+        XCTAssertEqual(list.filter(\.isFreelyLicensed).map(\.fileName), ["Old_view.jpg", "New_view.jpg"])
+        XCTAssertEqual(list[0].approximateYear?.astronomicalYear, 1895)
+        XCTAssertEqual(list[0].approximateYear?.isApproximate, false)
+        XCTAssertEqual(list[1].approximateYear?.isApproximate, true, "'circa' dates stay approximate")
+        XCTAssertNil(list[2].approximateYear)
+    }
+
     func testMissingCommonsFile() throws {
         XCTAssertNil(try WikimediaService.parseImageInfo(fixture("commons_missing")))
     }

@@ -32,6 +32,17 @@ public struct CommonsImageInfo: Hashable, Sendable {
     public let dateTimeOriginal: String?
     public let objectName: String?
 
+    /// Best-effort year from the free-text Commons date field ("1890", "1890-05-01", "circa 1900").
+    /// Returned as approximate unless the field is a plain ISO date, because Commons dates are user-entered.
+    public var approximateYear: HistoricalDate? {
+        guard let raw = dateTimeOriginal else { return nil }
+        let groups: [Substring] = raw.split(whereSeparator: { !$0.isNumber })
+        guard let d = groups.first(where: { $0.count == 4 }), let year = Int(String(d)),
+              (1000...HistoricalNow.year).contains(year) else { return nil }
+        let isPlainISO = raw.range(of: #"^\d{4}(-\d{2}(-\d{2})?)?"#, options: .regularExpression) != nil && !raw.lowercased().contains("c")
+        return HistoricalDate(astronomicalYear: year, isApproximate: !isPlainISO)
+    }
+
     /// Licences we are allowed to display in the app (free licences and public domain).
     public var isFreelyLicensed: Bool {
         guard let licence = licenceShortName?.lowercased() else { return false }
@@ -114,7 +125,26 @@ public struct WikimediaService: Sendable {
         return try Self.parseImageInfo(data)
     }
 
+    /// Searches Commons files (namespace 6) and returns only freely licensed images, with licence metadata.
+    /// Used by Compare to let people pick real, attributed images of a place from different periods.
+    public func searchImages(_ query: String, limit: Int = 20, thumbnailWidth: Int = 1024) async throws -> [CommonsImageInfo] {
+        var components = URLComponents(string: "https://commons.wikimedia.org/w/api.php")!
+        components.queryItems = [
+            .init(name: "action", value: "query"), .init(name: "format", value: "json"), .init(name: "formatversion", value: "2"),
+            .init(name: "generator", value: "search"), .init(name: "gsrnamespace", value: "6"),
+            .init(name: "gsrsearch", value: "\(query) filetype:bitmap"), .init(name: "gsrlimit", value: String(max(1, min(limit, 50)))),
+            .init(name: "prop", value: "imageinfo"), .init(name: "iiprop", value: "url|extmetadata"),
+            .init(name: "iiurlwidth", value: String(thumbnailWidth)),
+        ]
+        let data = try await http.data(for: URLRequest(url: components.url!))
+        return try Self.parseImageInfoList(data).filter(\.isFreelyLicensed)
+    }
+
     public static func parseImageInfo(_ data: Data) throws -> CommonsImageInfo? {
+        try parseImageInfoList(data).first
+    }
+
+    public static func parseImageInfoList(_ data: Data) throws -> [CommonsImageInfo] {
         struct Meta: Decodable { let value: String?
             init(from decoder: Decoder) throws {
                 let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -137,7 +167,8 @@ public struct WikimediaService: Sendable {
         struct Raw: Decodable { let query: Query? }
 
         let raw = try JSONDecoder().decode(Raw.self, from: data)
-        guard let page = raw.query?.pages.first, page.missing != true, let info = page.imageinfo?.first else { return nil }
+        return (raw.query?.pages ?? []).compactMap { page -> CommonsImageInfo? in
+        guard page.missing != true, let info = page.imageinfo?.first else { return nil }
         let meta = info.extmetadata ?? [:]
         func value(_ key: String) -> String? { meta[key]?.value.map(stripHTML).flatMap { $0.isEmpty ? nil : $0 } }
         let name = page.title.hasPrefix("File:") ? String(page.title.dropFirst(5)) : page.title
@@ -147,6 +178,7 @@ public struct WikimediaService: Sendable {
             licenceURL: value("LicenseUrl").flatMap(URL.init(string:)),
             attributionRequired: (value("AttributionRequired") ?? "true").lowercased() != "false",
             dateTimeOriginal: value("DateTimeOriginal"), objectName: value("ObjectName"))
+        }
     }
 
     /// Commons metadata fields contain HTML (links, spans). We only display plain text.
