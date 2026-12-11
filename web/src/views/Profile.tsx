@@ -7,7 +7,7 @@ import { config } from "../config";
 import { href } from "../state/router";
 import { DATA_FILES, MapLayer, useApp } from "../state/store";
 import { LinkRow } from "../ui/common";
-import { LAYERS } from "../ui/MapView";
+import { availableLayers, LAYERS, resolveLayer } from "../ui/layers";
 import { Section } from "../ui/kit";
 
 const ago = (ms: number) => {
@@ -94,8 +94,8 @@ export function Profile() {
       <Section title="Preferences">
         <div className="card">
           <label className="field"><span>Base map</span>
-            <select className="input" value={prefs.mapLayer} onChange={(e) => setPrefs({ mapLayer: e.target.value as MapLayer })}>
-              {(Object.keys(LAYERS) as MapLayer[]).map((l) => <option key={l} value={l}>{LAYERS[l].name}</option>)}
+            <select className="input" value={resolveLayer(prefs.mapLayer, config.cartoApiKey)} onChange={(e) => setPrefs({ mapLayer: e.target.value as MapLayer })}>
+              {availableLayers(config.cartoApiKey).map((l) => <option key={l} value={l}>{LAYERS[l].name}</option>)}
             </select>
           </label>
           <label className="toggle" style={{ marginTop: 8 }}><input type="checkbox" checked={prefs.showUncertainDates} onChange={(e) => setPrefs({ showUncertainDates: e.target.checked })} />

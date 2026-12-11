@@ -10,11 +10,13 @@ import { activeConstraintCount, eventCoordinate, matchesEvent, placesNear, snaps
 import { hitId, hitTitle } from "../core/search";
 import { NearbyItem } from "../core/wikimedia";
 import { href, navigate } from "../state/router";
-import { MapLayer, useApp } from "../state/store";
+import { useApp } from "../state/store";
 import { EventIcon, PlaceIcon, TimeSlider, yearLabel } from "../ui/common";
 import { CATEGORY_ICON } from "../ui/icons";
 import { EvidenceBadge, Sheet } from "../ui/kit";
-import { LAYERS, MapEventPin, MapView } from "../ui/MapView";
+import { MapEventPin, MapView } from "../ui/MapView";
+import { availableLayers, LAYERS, resolveLayer } from "../ui/layers";
+import { config } from "../config";
 
 type Selection = { kind: "place" | "event"; id: string } | null;
 type SheetName = "search" | "filters" | "layers" | "nearby" | null;
@@ -255,7 +257,7 @@ function LayerSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
     <Sheet open={open} onClose={onClose} title="Map">
       <h2 className="overline">Base map (modern)</h2>
       <div className="segmented">
-        {(Object.keys(LAYERS) as MapLayer[]).map((l) => <button key={l} aria-pressed={prefs.mapLayer === l} onClick={() => setPrefs({ mapLayer: l })}>{LAYERS[l].name}</button>)}
+        {availableLayers(config.cartoApiKey).map((l) => <button key={l} aria-pressed={resolveLayer(prefs.mapLayer, config.cartoApiKey) === l} onClick={() => setPrefs({ mapLayer: l })}>{LAYERS[l].name}</button>)}
       </div>
       <p className="small muted" style={{ marginTop: 8 }}>
         History is shown by what stood where in the selected year. The app does not draw historical borders: reliable, sourced boundary data for these cities is not available, and invented borders would be misleading.

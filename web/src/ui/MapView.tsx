@@ -3,34 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { Coordinate, HistoricalEvent, UNCERTAINTY_RADIUS } from "../core/model";
 import { Snapshot } from "../core/query";
 import type { MapLayer } from "../state/store";
+import { config } from "../config";
+import { resolveLayer, tileSource } from "./layers";
 import { CATEGORY_ICON, EVENT_ICON, categoryColor, iconSVG } from "./icons";
-
-/**
- * Base maps. All three are modern maps: the app never draws invented historical borders, so history
- * is shown by what stood where, not by repainting the map.
- * Tile usage: OSM's public tiles are for light use; a production deployment with real traffic should
- * use its own or a commercial tile provider (see README).
- */
-export const LAYERS: Record<MapLayer, { name: string; url: string; attribution: string; maxZoom: number; subdomains?: string }> = {
-  atlas: {
-    name: "Atlas",
-    url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>',
-    maxZoom: 20, subdomains: "abcd",
-  },
-  streets: {
-    name: "Streets",
-    url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19,
-  },
-  satellite: {
-    name: "Satellite",
-    url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community",
-    maxZoom: 19,
-  },
-};
 
 const ll = (c: Coordinate): L.LatLngExpression => [c.latitude, c.longitude];
 
@@ -85,7 +60,7 @@ export function MapView(props: MapViewProps) {
   useEffect(() => {
     const m = map.current; if (!m) return;
     tiles.current?.remove();
-    const cfg = LAYERS[props.layer];
+    const cfg = tileSource(resolveLayer(props.layer, config.cartoApiKey), config.cartoApiKey);
     setTileErrors(0); setTileLoaded(false);
     const t = L.tileLayer(cfg.url, { attribution: cfg.attribution, maxZoom: cfg.maxZoom, subdomains: cfg.subdomains ?? "abc", detectRetina: false, crossOrigin: true });
     t.on("tileerror", () => setTileErrors((n) => n + 1));

@@ -3,7 +3,7 @@ import { config } from "../config";
 import { href } from "../state/router";
 import { useApp } from "../state/store";
 import { EvidenceBadge, Page, Section } from "../ui/kit";
-import { LAYERS } from "../ui/MapView";
+import { LAYERS } from "../ui/layers";
 
 export function About() {
   const { dataset } = useApp();

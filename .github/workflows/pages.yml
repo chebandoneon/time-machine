@@ -2,6 +2,8 @@
 # One-time setup: repository Settings → Pages → Source: "GitHub Actions".
 # Optional AI historian: Settings → Secrets and variables → Actions → Variables:
 #   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY (the anon key is publishable, not a secret).
+# Optional "Atlas" base map: variable VITE_CARTO_API_KEY (also public in the built site; restrict it
+# to your site's address in the CARTO dashboard).
 name: Deploy to GitHub Pages
 
 on:
@@ -36,6 +38,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_CARTO_API_KEY: ${{ vars.VITE_CARTO_API_KEY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

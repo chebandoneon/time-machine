@@ -10,6 +10,9 @@ export const config = {
   /** e.g. https://abcd.supabase.co */
   supabaseUrl: clean(env.VITE_SUPABASE_URL),
   supabaseAnonKey: clean(env.VITE_SUPABASE_ANON_KEY),
+  /** CARTO basemaps key for the "Atlas" map. Sent with every tile request, so it is public by design:
+   *  restrict it to your site's address in the CARTO dashboard. Optional: without it, Atlas is hidden. */
+  cartoApiKey: clean(env.VITE_CARTO_API_KEY),
   get askHistorianURL() { return this.supabaseUrl ? `${this.supabaseUrl}/functions/v1/ask-historian` : null; },
   get isAIConfigured() { return !!(this.supabaseUrl && this.supabaseAnonKey); },
 };
