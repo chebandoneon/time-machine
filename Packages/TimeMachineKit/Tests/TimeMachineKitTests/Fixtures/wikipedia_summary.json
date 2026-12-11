@@ -1,0 +1,10 @@
+{
+  "type": "standard",
+  "title": "Grossmünster",
+  "wikibase_item": "Q_FIXTURE",
+  "extract": "Fixture extract used only by unit tests.",
+  "thumbnail": {"source": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Fixture_Image.jpg/320px-Fixture_Image.jpg", "width": 320, "height": 240},
+  "originalimage": {"source": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Fixture_Image.jpg", "width": 4000, "height": 3000},
+  "coordinates": {"lat": 47.37, "lon": 8.544},
+  "content_urls": {"desktop": {"page": "https://en.wikipedia.org/wiki/Grossm%C3%BCnster"}}
+}

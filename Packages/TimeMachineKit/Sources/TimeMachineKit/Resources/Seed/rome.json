@@ -1,0 +1,1569 @@
+{
+ "metadata": {
+  "datasetVersion": "2026.12-seed.1",
+  "provenance": "curated_seed",
+  "description": "Hand-curated demonstration dataset. Every record cites public sources; coordinates and source links are pending machine verification (tools/verify_seed.py).",
+  "curationNotes": [
+   "Coordinates are hand-entered approximations (about ±150 m for buildings) and are shown with an uncertainty indicator.",
+   "Traditional and legendary dates are labelled as historical interpretation.",
+   "No territorial borders are included; political control is given as dated text spans."
+  ]
+ },
+ "cities": [
+  {
+   "id": "rome",
+   "name": "Rome",
+   "country": "Italy",
+   "coordinate": {
+    "latitude": 41.8933,
+    "longitude": 12.4829
+   },
+   "viewSpanMeters": 4500,
+   "summary": "From Iron Age villages on the Palatine, Rome grew into the capital of an empire that spanned the Mediterranean. After antiquity it became the seat of the papacy and, from 1871, the capital of Italy. Its historic centre is a UNESCO World Heritage Site.",
+   "historicalNames": [
+    {
+     "name": "Roma",
+     "range": {
+      "start": "c. 753 BCE",
+      "end": "present"
+     }
+    }
+   ],
+   "politicalControl": [
+    {
+     "polity": "Roman Kingdom (traditional)",
+     "civilizationId": null,
+     "range": {
+      "start": "c. 753 BCE",
+      "end": "509 BCE"
+     },
+     "note": "Dates follow Roman tradition; early Roman history is partly legendary.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Roman Republic",
+     "civilizationId": "roman-republic",
+     "range": {
+      "start": "509 BCE",
+      "end": "27 BCE"
+     },
+     "note": "509 BCE is the traditional date.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Roman Empire",
+     "civilizationId": "roman-empire",
+     "range": {
+      "start": "27 BCE",
+      "end": "476"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Kingdom of Odoacer and Ostrogothic Kingdom",
+     "civilizationId": null,
+     "range": {
+      "start": "476",
+      "end": "553"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Byzantine Empire",
+     "civilizationId": "byzantine-empire",
+     "range": {
+      "start": "553",
+      "end": "756"
+     },
+     "note": null,
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Papal States",
+     "civilizationId": "papal-states",
+     "range": {
+      "start": "756",
+      "end": "1870"
+     },
+     "note": "Interrupted by the Roman Republics of 1798–99 and 1849 and by French rule 1809–14.",
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Kingdom of Italy",
+     "civilizationId": null,
+     "range": {
+      "start": "1870",
+      "end": "1946"
+     },
+     "note": "Capital from 1871.",
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Italian Republic",
+     "civilizationId": null,
+     "range": {
+      "start": "1946",
+      "end": "present"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Wikipedia (en): Rome",
+     "url": "https://en.wikipedia.org/wiki/Rome",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): History of Rome",
+     "url": "https://en.wikipedia.org/wiki/History_of_Rome",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Centre of Rome",
+     "url": "https://whc.unesco.org/en/list/91/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "rome-palatine",
+   "name": "Palatine Hill",
+   "alternateNames": [
+    "Palatino",
+    "Palatium"
+   ],
+   "cityId": "rome",
+   "category": "archaeological_site",
+   "secondaryCategories": [
+    "roman_empire",
+    "ancient_civilization"
+   ],
+   "coordinate": {
+    "latitude": 41.8894,
+    "longitude": 12.4875
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "c. 900 BCE",
+    "end": "present"
+   },
+   "summary": "The hill where archaeologists have found Iron Age hut foundations and where emperors later built their palaces; the English word 'palace' derives from its name.",
+   "significance": "Roman tradition placed the city's founding here.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Iron Age settlement",
+     "kind": "in_use",
+     "range": {
+      "start": "c. 900 BCE",
+      "end": "c. 600 BCE"
+     },
+     "summary": "Hut foundations from early Rome.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Imperial palaces",
+     "kind": "in_use",
+     "range": {
+      "start": "1st century",
+      "end": "5th century"
+     },
+     "summary": "Palaces of the emperors, including the Domus Flavia.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Ruins and excavation",
+     "kind": "excavation",
+     "range": {
+      "start": "19th century",
+      "end": "present"
+     },
+     "summary": "Systematic excavations.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Palatine Hill",
+     "url": "https://en.wikipedia.org/wiki/Palatine_Hill",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Centre of Rome",
+     "url": "https://whc.unesco.org/en/list/91/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Palatine Hill"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": [
+    "founding"
+   ]
+  },
+  {
+   "id": "rome-forum",
+   "name": "Roman Forum",
+   "alternateNames": [
+    "Forum Romanum",
+    "Foro Romano"
+   ],
+   "cityId": "rome",
+   "category": "archaeological_site",
+   "secondaryCategories": [
+    "roman_empire"
+   ],
+   "coordinate": {
+    "latitude": 41.8925,
+    "longitude": 12.4853
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "7th century BCE",
+    "end": "present"
+   },
+   "summary": "A valley between the Palatine and Capitoline hills that became the centre of Roman public life: temples, law courts, the Senate house and triumphal arches.",
+   "significance": "For centuries the political, religious and commercial heart of Rome.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Marsh drained, first public space",
+     "kind": "construction",
+     "range": {
+      "start": "7th century BCE",
+      "end": "6th century BCE"
+     },
+     "summary": "The area was drained and paved.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Civic centre of Rome",
+     "kind": "in_use",
+     "range": {
+      "start": "6th century BCE",
+      "end": "5th century"
+     },
+     "summary": "Political and religious centre.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Buried and used as pasture",
+     "kind": "ruin",
+     "range": {
+      "start": "9th century",
+      "end": "19th century"
+     },
+     "summary": "Known as the Campo Vaccino ('cow field').",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Excavation",
+     "kind": "excavation",
+     "range": {
+      "start": "19th century",
+      "end": "present"
+     },
+     "summary": "Large-scale excavations.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Roman Forum",
+     "url": "https://en.wikipedia.org/wiki/Roman_Forum",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Centre of Rome",
+     "url": "https://whc.unesco.org/en/list/91/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Roman Forum"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-temple-jupiter",
+   "name": "Temple of Jupiter Optimus Maximus",
+   "alternateNames": [],
+   "cityId": "rome",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "roman_empire",
+    "lost_city"
+   ],
+   "coordinate": {
+    "latitude": 41.8928,
+    "longitude": 12.4818
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "509 BCE",
+    "end": "5th century"
+   },
+   "summary": "The chief temple of ancient Rome on the Capitoline Hill, traditionally dedicated in 509 BCE. It burned and was rebuilt several times. Parts of its foundations can be seen in the Capitoline Museums.",
+   "significance": "The religious centre of the Roman state; triumphal processions ended here.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Traditional dedication",
+     "kind": "founding",
+     "range": {
+      "start": "509 BCE",
+      "end": "509 BCE"
+     },
+     "summary": "Date from Roman tradition.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Burned and rebuilt",
+     "kind": "rebuilding",
+     "range": {
+      "start": "83 BCE",
+      "end": "1st century"
+     },
+     "summary": "Destroyed by fire in 83 BCE and again in the 1st century CE; rebuilt each time.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Temple of Jupiter Optimus Maximus",
+     "url": "https://en.wikipedia.org/wiki/Temple_of_Jupiter_Optimus_Maximus",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Temple of Jupiter Optimus Maximus"
+   },
+   "isLost": true,
+   "provenance": "curated_seed",
+   "tags": [
+    "tradition"
+   ]
+  },
+  {
+   "id": "rome-circus-maximus",
+   "name": "Circus Maximus",
+   "alternateNames": [],
+   "cityId": "rome",
+   "category": "roman_empire",
+   "secondaryCategories": [
+    "archaeological_site"
+   ],
+   "coordinate": {
+    "latitude": 41.8861,
+    "longitude": 12.4851
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "6th century BCE",
+    "end": "present"
+   },
+   "summary": "The largest chariot-racing stadium of ancient Rome, in the valley between the Palatine and Aventine hills. Tradition dates its origins to the kings; it was repeatedly rebuilt and the last recorded races were held in 549.",
+   "significance": "The Great Fire of 64 CE started in shops around the circus.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Early racing ground",
+     "kind": "founding",
+     "range": {
+      "start": "6th century BCE",
+      "end": "1st century BCE"
+     },
+     "summary": "Origins attributed by tradition to the kings.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Monumental stadium",
+     "kind": "in_use",
+     "range": {
+      "start": "1st century BCE",
+      "end": "549"
+     },
+     "summary": "Rebuilt in stone; races until 549.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Public park",
+     "kind": "in_use",
+     "range": {
+      "start": "20th century",
+      "end": "present"
+     },
+     "summary": "Today an open grassy space.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Circus Maximus",
+     "url": "https://en.wikipedia.org/wiki/Circus_Maximus",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Circus Maximus"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-pantheon",
+   "name": "Pantheon",
+   "alternateNames": [],
+   "cityId": "rome",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "roman_empire",
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.8986,
+    "longitude": 12.4769
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "c. 27 BCE",
+    "end": "present"
+   },
+   "summary": "A temple first built by Marcus Agrippa and rebuilt under Emperor Hadrian around 113–125 CE. Its unreinforced concrete dome is still the largest of its kind in the world. In 609 it was consecrated as a church.",
+   "significance": "The best-preserved major building of ancient Rome, in continuous use for almost two thousand years.",
+   "architecture": "Portico of granite columns in front of a domed rotunda with a 9 m oculus.",
+   "phases": [
+    {
+     "title": "Agrippa's temple",
+     "kind": "construction",
+     "range": {
+      "start": "c. 27 BCE",
+      "end": "c. 25 BCE"
+     },
+     "summary": "Original building; its inscription survives on the later portico.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Hadrian's rebuilding",
+     "kind": "rebuilding",
+     "range": {
+      "start": "c. 113",
+      "end": "c. 125"
+     },
+     "summary": "The present building.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Church of Santa Maria ad Martyres",
+     "kind": "conversion",
+     "range": {
+      "start": "609",
+      "end": "present"
+     },
+     "summary": "Consecrated by Pope Boniface IV.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Marcus Agrippa",
+     "role": "Builder of the first temple",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Hadrian",
+     "role": "Emperor under whom it was rebuilt",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Raphael",
+     "role": "Painter, buried here in 1520",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Pantheon, Rome",
+     "url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Centre of Rome",
+     "url": "https://whc.unesco.org/en/list/91/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Pantheon, Rome"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-mausoleum-augustus",
+   "name": "Mausoleum of Augustus",
+   "alternateNames": [],
+   "cityId": "rome",
+   "category": "roman_empire",
+   "secondaryCategories": [
+    "archaeological_site"
+   ],
+   "coordinate": {
+    "latitude": 41.906,
+    "longitude": 12.4763
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "28 BCE",
+    "end": "present"
+   },
+   "summary": "A large circular tomb begun by Augustus in 28 BCE for himself and his family. After centuries of reuse it was restored and reopened to visitors in 2021.",
+   "significance": "Burial place of the first Roman emperor.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "28 BCE",
+      "end": "28 BCE"
+     },
+     "summary": "Construction begun.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Restored and reopened",
+     "kind": "restoration",
+     "range": {
+      "start": "2021",
+      "end": "present"
+     },
+     "summary": "Reopened after restoration.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Mausoleum of Augustus",
+     "url": "https://en.wikipedia.org/wiki/Mausoleum_of_Augustus",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Mausoleum of Augustus"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-ara-pacis",
+   "name": "Ara Pacis",
+   "alternateNames": [
+    "Ara Pacis Augustae"
+   ],
+   "cityId": "rome",
+   "category": "roman_empire",
+   "secondaryCategories": [
+    "religious_monument"
+   ],
+   "coordinate": {
+    "latitude": 41.9063,
+    "longitude": 12.4754
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "13 BCE",
+    "end": "present"
+   },
+   "summary": "An altar to Peace commissioned by the Senate in 13 BCE and dedicated in 9 BCE to honour Augustus. Its fragments were recovered over centuries and reassembled in 1938 at a new site next to the Mausoleum of Augustus.",
+   "significance": "The marker shows where the altar stands today, not its original position on the Campus Martius.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Commissioned and dedicated",
+     "kind": "construction",
+     "range": {
+      "start": "13 BCE",
+      "end": "9 BCE"
+     },
+     "summary": "Built to celebrate Augustus' return.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Buried",
+     "kind": "ruin",
+     "range": {
+      "start": "6th century",
+      "end": "1938"
+     },
+     "summary": "Buried under later buildings.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Reassembled at new site",
+     "kind": "restoration",
+     "range": {
+      "start": "1938",
+      "end": "present"
+     },
+     "summary": "Relocated and reassembled; new museum building 2006.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Ara Pacis",
+     "url": "https://en.wikipedia.org/wiki/Ara_Pacis",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Ara Pacis"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-colosseum",
+   "name": "Colosseum",
+   "alternateNames": [
+    "Flavian Amphitheatre",
+    "Colosseo",
+    "Amphitheatrum Flavium"
+   ],
+   "cityId": "rome",
+   "category": "roman_empire",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.8902,
+    "longitude": 12.4922
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "c. 72",
+    "end": "present"
+   },
+   "summary": "The Flavian Amphitheatre, begun under Vespasian around 72 CE and inaugurated by Titus in 80 CE with 100 days of games. It held tens of thousands of spectators for gladiatorial combats and animal hunts.",
+   "significance": "The largest amphitheatre ever built and a symbol of imperial Rome. An earthquake in 1349 brought down much of its southern outer wall, and the stone was reused for later buildings.",
+   "architecture": "Elliptical travertine, tuff and brick-faced concrete amphitheatre with four storeys of arcades.",
+   "phases": [
+    {
+     "title": "Construction",
+     "kind": "construction",
+     "range": {
+      "start": "c. 72",
+      "end": "80"
+     },
+     "summary": "Begun under Vespasian, completed under Titus.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Games and spectacles",
+     "kind": "in_use",
+     "range": {
+      "start": "80",
+      "end": "6th century"
+     },
+     "summary": "Gladiatorial games, later animal hunts.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Reuse and quarrying",
+     "kind": "ruin",
+     "range": {
+      "start": "6th century",
+      "end": "18th century"
+     },
+     "summary": "Used for housing and workshops; stone removed.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Earthquake damage",
+     "kind": "damage",
+     "range": {
+      "start": "1349",
+      "end": "1349"
+     },
+     "summary": "Collapse of much of the southern outer wall.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Conservation",
+     "kind": "restoration",
+     "range": {
+      "start": "19th century",
+      "end": "present"
+     },
+     "summary": "Ongoing restoration.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [
+    {
+     "name": "Vespasian",
+     "role": "Emperor who began it",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Titus",
+     "role": "Emperor who inaugurated it",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Colosseum",
+     "url": "https://en.wikipedia.org/wiki/Colosseum",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Centre of Rome",
+     "url": "https://whc.unesco.org/en/list/91/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Colosseum"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-trajans-column",
+   "name": "Trajan's Column",
+   "alternateNames": [],
+   "cityId": "rome",
+   "category": "roman_empire",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.8958,
+    "longitude": 12.4843
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "113",
+    "end": "present"
+   },
+   "summary": "A 30-metre marble column completed in 113 CE whose spiral frieze shows Trajan's wars in Dacia. The statue of Trajan on top was replaced by one of St Peter in 1587.",
+   "significance": "A detailed visual record of the Roman army, and a model for later victory columns.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Completed",
+     "kind": "construction",
+     "range": {
+      "start": "113",
+      "end": "113"
+     },
+     "summary": "Part of Trajan's Forum.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Statue of St Peter added",
+     "kind": "conversion",
+     "range": {
+      "start": "1587",
+      "end": "present"
+     },
+     "summary": "Placed on top under Pope Sixtus V.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Trajan",
+     "role": "Emperor",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Apollodorus of Damascus",
+     "role": "Architect of Trajan's Forum",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Trajan's Column",
+     "url": "https://en.wikipedia.org/wiki/Trajan's_Column",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Trajan's Column"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-castel-sant-angelo",
+   "name": "Castel Sant'Angelo",
+   "alternateNames": [
+    "Mausoleum of Hadrian"
+   ],
+   "cityId": "rome",
+   "category": "fortification",
+   "secondaryCategories": [
+    "roman_empire",
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.9031,
+    "longitude": 12.4663
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "c. 134",
+    "end": "present"
+   },
+   "summary": "Built as the Mausoleum of Hadrian, it was later turned into a fortress and became a papal stronghold linked to the Vatican by a fortified corridor.",
+   "significance": "Its history from imperial tomb to papal castle to museum mirrors the history of Rome itself.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Mausoleum of Hadrian",
+     "kind": "construction",
+     "range": {
+      "start": "c. 134",
+      "end": "139"
+     },
+     "summary": "Imperial tomb.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Fortress",
+     "kind": "conversion",
+     "range": {
+      "start": "5th century",
+      "end": "19th century"
+     },
+     "summary": "Fortified and used by the popes.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Museum",
+     "kind": "museum",
+     "range": {
+      "start": "20th century",
+      "end": "present"
+     },
+     "summary": "National museum.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [
+    {
+     "name": "Hadrian",
+     "role": "Emperor who built it as his tomb",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Castel Sant'Angelo",
+     "url": "https://en.wikipedia.org/wiki/Castel_Sant'Angelo",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Castel Sant'Angelo"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-baths-caracalla",
+   "name": "Baths of Caracalla",
+   "alternateNames": [
+    "Terme di Caracalla"
+   ],
+   "cityId": "rome",
+   "category": "roman_empire",
+   "secondaryCategories": [
+    "archaeological_site",
+    "infrastructure"
+   ],
+   "coordinate": {
+    "latitude": 41.879,
+    "longitude": 12.4925
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "212",
+    "end": "537"
+   },
+   "summary": "Monumental public baths built between about 212 and 216 CE. They operated until 537, when the Goths besieging Rome cut the aqueducts.",
+   "significance": "Among the largest and best-preserved Roman bath complexes.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Construction",
+     "kind": "construction",
+     "range": {
+      "start": "212",
+      "end": "216"
+     },
+     "summary": "Built under Caracalla.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Public baths",
+     "kind": "in_use",
+     "range": {
+      "start": "216",
+      "end": "537"
+     },
+     "summary": "In use until the aqueducts were cut.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Ruin",
+     "kind": "ruin",
+     "range": {
+      "start": "537",
+      "end": "present"
+     },
+     "summary": "Abandoned; today an archaeological site and summer opera venue.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Baths of Caracalla",
+     "url": "https://en.wikipedia.org/wiki/Baths_of_Caracalla",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Baths of Caracalla"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-aurelian-walls",
+   "name": "Aurelian Walls",
+   "alternateNames": [],
+   "cityId": "rome",
+   "category": "fortification",
+   "secondaryCategories": [
+    "roman_empire"
+   ],
+   "coordinate": {
+    "latitude": 41.8735,
+    "longitude": 12.5014
+   },
+   "locationPrecision": "representative",
+   "existence": {
+    "start": "271",
+    "end": "present"
+   },
+   "summary": "City walls built from 271 to 275 under Emperor Aurelian, about 19 km long, later heightened under Honorius. Large stretches survive. The marker is placed at Porta San Sebastiano, not along the full circuit.",
+   "significance": "Rome's defences for more than 1,500 years.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "271",
+      "end": "275"
+     },
+     "summary": "Built under Aurelian.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Heightened",
+     "kind": "rebuilding",
+     "range": {
+      "start": "401",
+      "end": "403"
+     },
+     "summary": "Strengthened under Honorius.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Breached at Porta Pia",
+     "kind": "damage",
+     "range": {
+      "start": "1870",
+      "end": "1870"
+     },
+     "summary": "Italian troops entered Rome through a breach.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Aurelian Walls",
+     "url": "https://en.wikipedia.org/wiki/Aurelian_Walls",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Aurelian Walls"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": [
+    "walls"
+   ]
+  },
+  {
+   "id": "rome-arch-constantine",
+   "name": "Arch of Constantine",
+   "alternateNames": [],
+   "cityId": "rome",
+   "category": "roman_empire",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 41.8898,
+    "longitude": 12.4906
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "315",
+    "end": "present"
+   },
+   "summary": "A triumphal arch dedicated in 315 CE to commemorate Constantine's victory at the Milvian Bridge in 312. It reuses sculpture from earlier monuments.",
+   "significance": "The largest surviving Roman triumphal arch.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Dedicated",
+     "kind": "construction",
+     "range": {
+      "start": "315",
+      "end": "315"
+     },
+     "summary": "Dedicated by the Senate.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Constantine the Great",
+     "role": "Emperor honoured",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Arch of Constantine",
+     "url": "https://en.wikipedia.org/wiki/Arch_of_Constantine",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Arch of Constantine"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "rome-old-st-peters",
+   "name": "Old St. Peter's Basilica",
+   "alternateNames": [],
+   "cityId": "rome",
+   "category": "lost_city",
+   "secondaryCategories": [
+    "religious_monument"
+   ],
+   "coordinate": {
+    "latitude": 41.9022,
+    "longitude": 12.4539
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "c. 320",
+    "end": "1506"
+   },
+   "summary": "The great basilica built under Constantine over the traditional site of the tomb of St Peter. It was demolished in stages from 1506 to make way for the present St Peter's Basilica.",
+   "significance": "For over a thousand years one of the most important churches in Christendom; Charlemagne was crowned emperor here in 800.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built under Constantine",
+     "kind": "construction",
+     "range": {
+      "start": "c. 320",
+      "end": "c. 360"
+     },
+     "summary": "A five-aisled basilica.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "In use",
+     "kind": "in_use",
+     "range": {
+      "start": "c. 360",
+      "end": "1506"
+     },
+     "summary": "Major pilgrimage church.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Demolition",
+     "kind": "demolition",
+     "range": {
+      "start": "1506",
+      "end": "1506"
+     },
+     "summary": "Demolition and replacement began.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Constantine the Great",
+     "role": "Founder",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Charlemagne",
+     "role": "Crowned here in 800",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Old St. Peter's Basilica",
+     "url": "https://en.wikipedia.org/wiki/Old_St._Peter's_Basilica",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Old St. Peter's Basilica"
+   },
+   "isLost": true,
+   "provenance": "curated_seed",
+   "tags": [
+    "lost building"
+   ]
+  },
+  {
+   "id": "rome-theatre-marcellus",
+   "name": "Theatre of Marcellus",
+   "alternateNames": [],
+   "cityId": "rome",
+   "category": "roman_empire",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.8918,
+    "longitude": 12.4797
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "13 BCE",
+    "end": "present"
+   },
+   "summary": "An open-air theatre begun by Julius Caesar and completed by Augustus, named after Augustus' nephew Marcellus. In the Middle Ages it became a fortress, and apartments were later built into its upper levels.",
+   "significance": "Its layered fabric shows ancient, medieval and Renaissance Rome in a single building.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Completed",
+     "kind": "construction",
+     "range": {
+      "start": "13 BCE",
+      "end": "13 BCE"
+     },
+     "summary": "Inaugurated under Augustus.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Medieval fortress and residence",
+     "kind": "conversion",
+     "range": {
+      "start": "12th century",
+      "end": "present"
+     },
+     "summary": "Converted to a fortified residence.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Theatre of Marcellus",
+     "url": "https://en.wikipedia.org/wiki/Theatre_of_Marcellus",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Theatre of Marcellus"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-rome-753bce",
+   "title": "Traditional founding of Rome",
+   "summary": "Roman tradition dates the founding of the city by Romulus to 753 BCE. This is a legend; archaeology shows settlement on the Palatine earlier than this.",
+   "date": {
+    "start": "753 BCE",
+    "end": "753 BCE"
+   },
+   "cityId": "rome",
+   "placeId": "rome-palatine",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "founding",
+   "evidence": "historical_interpretation",
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Founding of Rome",
+     "url": "https://en.wikipedia.org/wiki/Founding_of_Rome",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-rome-44bce",
+   "title": "Assassination of Julius Caesar",
+   "summary": "Caesar is killed on the Ides of March in the Curia of Pompey, whose remains lie in today's Largo di Torre Argentina.",
+   "date": {
+    "start": "44 BCE",
+    "end": "44 BCE"
+   },
+   "cityId": "rome",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 41.8955,
+    "longitude": 12.4768
+   },
+   "locationPrecision": "approximate",
+   "category": "political",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Assassination of Julius Caesar",
+     "url": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-rome-64",
+   "title": "Great Fire of Rome",
+   "summary": "A fire breaks out near the Circus Maximus and burns for days, destroying much of the city.",
+   "date": {
+    "start": "64",
+    "end": "64"
+   },
+   "cityId": "rome",
+   "placeId": "rome-circus-maximus",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "disaster",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Great Fire of Rome",
+     "url": "https://en.wikipedia.org/wiki/Great_Fire_of_Rome",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-rome-80",
+   "title": "Inaugural games of the Colosseum",
+   "summary": "Emperor Titus opens the amphitheatre with 100 days of games.",
+   "date": {
+    "start": "80",
+    "end": "80"
+   },
+   "cityId": "rome",
+   "placeId": "rome-colosseum",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "cultural",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Colosseum",
+     "url": "https://en.wikipedia.org/wiki/Colosseum",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-rome-410",
+   "title": "Sack of Rome by the Visigoths",
+   "summary": "Alaric's Visigoths sack Rome, the first time in about 800 years that the city has fallen to a foreign enemy.",
+   "date": {
+    "start": "410",
+    "end": "410"
+   },
+   "cityId": "rome",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 41.8933,
+    "longitude": 12.4829
+   },
+   "locationPrecision": "area",
+   "category": "military",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Sack of Rome (410)",
+     "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-rome-609",
+   "title": "Pantheon consecrated as a church",
+   "summary": "Pope Boniface IV dedicates the Pantheon to St Mary and the Martyrs.",
+   "date": {
+    "start": "609",
+    "end": "609"
+   },
+   "cityId": "rome",
+   "placeId": "rome-pantheon",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "religious",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Pantheon, Rome",
+     "url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-rome-800",
+   "title": "Coronation of Charlemagne",
+   "summary": "On Christmas Day 800 Pope Leo III crowns Charlemagne emperor in St Peter's Basilica.",
+   "date": {
+    "start": "800",
+    "end": "800"
+   },
+   "cityId": "rome",
+   "placeId": "rome-old-st-peters",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "political",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Charlemagne",
+     "url": "https://en.wikipedia.org/wiki/Charlemagne",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-rome-1870",
+   "title": "Capture of Rome",
+   "summary": "Italian troops breach the Aurelian Walls near Porta Pia on 20 September 1870, ending the Papal States.",
+   "date": {
+    "start": "1870",
+    "end": "1870"
+   },
+   "cityId": "rome",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 41.9093,
+    "longitude": 12.5016
+   },
+   "locationPrecision": "approximate",
+   "category": "military",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Capture of Rome",
+     "url": "https://en.wikipedia.org/wiki/Capture_of_Rome",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  }
+ ],
+ "periods": [],
+ "civilizations": [],
+ "collections": []
+}

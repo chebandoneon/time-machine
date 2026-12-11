@@ -1,0 +1,19 @@
+{
+  "batchcomplete": true,
+  "query": {"pages": [{
+    "pageid": 1, "ns": 6, "title": "File:Fixture_Image.jpg",
+    "imageinfo": [{
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Fixture_Image.jpg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Fixture_Image.jpg/1024px-Fixture_Image.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Fixture_Image.jpg",
+      "extmetadata": {
+        "Artist": {"value": "<a href=\"//commons.wikimedia.org/wiki/User:Example\">Example Photographer</a>"},
+        "LicenseShortName": {"value": "CC BY-SA 4.0"},
+        "LicenseUrl": {"value": "https://creativecommons.org/licenses/by-sa/4.0"},
+        "AttributionRequired": {"value": "true"},
+        "DateTimeOriginal": {"value": "1890"},
+        "ObjectName": {"value": "Fixture &amp; test"}
+      }
+    }]
+  }]}
+}

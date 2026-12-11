@@ -1,0 +1,16 @@
+# Xcode / SwiftPM
+.build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+.swiftpm/
+TimeMachine.xcodeproj/
+# Secrets: never commit real configuration
+Config/Secrets.xcconfig
+supabase/.env
+supabase/functions/.env
+.env
+# Tooling
+__pycache__/
+tools/out/
+.DS_Store

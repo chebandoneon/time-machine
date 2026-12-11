@@ -1,0 +1,1453 @@
+{
+ "metadata": {
+  "datasetVersion": "2026.12-seed.1",
+  "provenance": "curated_seed",
+  "description": "Hand-curated demonstration dataset. Every record cites public sources; coordinates and source links are pending machine verification (tools/verify_seed.py).",
+  "curationNotes": [
+   "Coordinates are hand-entered approximations (about ±150 m for buildings) and are shown with an uncertainty indicator.",
+   "Traditional and legendary dates are labelled as historical interpretation.",
+   "No territorial borders are included; political control is given as dated text spans."
+  ]
+ },
+ "cities": [
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "country": "Switzerland",
+   "coordinate": {
+    "latitude": 47.3717,
+    "longitude": 8.5423
+   },
+   "viewSpanMeters": 2600,
+   "summary": "Zurich grew at the outflow of the Limmat from Lake Zurich. Lakeside villages stood here in prehistory; the Romans kept a customs post called Turicum; the medieval town formed around two great churches and a royal palace on the Lindenhof; and the city became a centre of the Swiss Reformation and later of Swiss industry and finance.",
+   "historicalNames": [
+    {
+     "name": "Turicum",
+     "range": {
+      "start": "c. 15 BCE",
+      "end": "5th century"
+     }
+    },
+    {
+     "name": "Zürich",
+     "range": {
+      "start": "10th century",
+      "end": "present"
+     }
+    }
+   ],
+   "politicalControl": [
+    {
+     "polity": "Roman Empire",
+     "civilizationId": "roman-empire",
+     "range": {
+      "start": "c. 15 BCE",
+      "end": "c. 401"
+     },
+     "note": "Roman control followed the Alpine campaigns of 15 BCE; troops withdrew from the Rhine frontier around 401.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Frankish realm",
+     "civilizationId": "frankish-realm",
+     "range": {
+      "start": "6th century",
+      "end": "843"
+     },
+     "note": null,
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "East Francia / Holy Roman Empire",
+     "civilizationId": "holy-roman-empire",
+     "range": {
+      "start": "843",
+      "end": "1648"
+     },
+     "note": "The Peace of Westphalia (1648) formally recognised the Swiss Confederacy's exemption from the Empire.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Imperial city (Reichsstadt) of Zurich",
+     "civilizationId": null,
+     "range": {
+      "start": "1218",
+      "end": "1798"
+     },
+     "note": "Imperial immediacy followed the extinction of the House of Zähringen in 1218.",
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Old Swiss Confederacy (member)",
+     "civilizationId": "old-swiss-confederacy",
+     "range": {
+      "start": "1351",
+      "end": "1798"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Helvetic Republic",
+     "civilizationId": null,
+     "range": {
+      "start": "1798",
+      "end": "1803"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Swiss Confederation",
+     "civilizationId": null,
+     "range": {
+      "start": "1803",
+      "end": "present"
+     },
+     "note": "Federal state since 1848.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Wikipedia (en): History of Zürich",
+     "url": "https://en.wikipedia.org/wiki/History_of_Z%C3%BCrich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Zürich",
+     "url": "https://en.wikipedia.org/wiki/Z%C3%BCrich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "zurich-pile-dwellings",
+   "name": "Prehistoric lakeside settlements (Kleiner Hafner)",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "archaeological_site",
+   "secondaryCategories": [
+    "ancient_civilization"
+   ],
+   "coordinate": {
+    "latitude": 47.3655,
+    "longitude": 8.5445
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "c. 4300 BCE",
+    "end": "c. 850 BCE"
+   },
+   "summary": "Remains of prehistoric pile-dwelling villages lie under the water and shoreline where the Limmat leaves Lake Zurich. The Kleiner Hafner site is one of the Zurich components of the UNESCO serial site of prehistoric pile dwellings.",
+   "significance": "Among the earliest evidence of settlement in what is now central Zurich, preserved in waterlogged layers that keep wood, textiles and food remains.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Intermittent lakeside villages",
+     "kind": "in_use",
+     "range": {
+      "start": "c. 4300 BCE",
+      "end": "c. 850 BCE"
+     },
+     "summary": "Villages were repeatedly built and abandoned over several thousand years; occupation was not continuous.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Underwater archaeology",
+     "kind": "excavation",
+     "range": {
+      "start": "20th century",
+      "end": "present"
+     },
+     "summary": "The submerged layers have been studied by underwater archaeologists.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "UNESCO World Heritage List: Prehistoric Pile Dwellings around the Alps",
+     "url": "https://whc.unesco.org/en/list/1363/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Prehistoric pile dwellings around the Alps",
+     "url": "https://en.wikipedia.org/wiki/Prehistoric_pile_dwellings_around_the_Alps",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Kleiner Hafner",
+     "url": "https://en.wikipedia.org/wiki/Kleiner_Hafner",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Kleiner Hafner"
+   },
+   "isLost": true,
+   "provenance": "curated_seed",
+   "tags": [
+    "neolithic",
+    "bronze age",
+    "unesco"
+   ]
+  },
+  {
+   "id": "zurich-turicum",
+   "name": "Turicum (Roman settlement)",
+   "alternateNames": [
+    "Turicum",
+    "Statio Turicensis"
+   ],
+   "cityId": "zurich",
+   "category": "roman_empire",
+   "secondaryCategories": [
+    "archaeological_site"
+   ],
+   "coordinate": {
+    "latitude": 47.3722,
+    "longitude": 8.5415
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "c. 15 BCE",
+    "end": "5th century"
+   },
+   "summary": "Roman Zurich, called Turicum, was a small settlement (vicus) at the Limmat crossing. A 2nd-century tombstone found on the Lindenhof names the 'statio Turicensis', a Roman customs station on goods moving between Gaul and Raetia.",
+   "significance": "The tombstone is the earliest written record of Zurich's name.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Roman vicus and customs station",
+     "kind": "in_use",
+     "range": {
+      "start": "c. 15 BCE",
+      "end": "4th century"
+     },
+     "summary": "A civilian settlement with a customs post on the route along the lake and river.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Late Roman fort on the Lindenhof",
+     "kind": "construction",
+     "range": {
+      "start": "4th century",
+      "end": "5th century"
+     },
+     "summary": "A fort was built on the Lindenhof hill in the late Roman period.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (de): Turicum",
+     "url": "https://de.wikipedia.org/wiki/Turicum",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): History of Zürich",
+     "url": "https://en.wikipedia.org/wiki/History_of_Z%C3%BCrich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "de",
+    "title": "Turicum"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": [
+    "roman"
+   ]
+  },
+  {
+   "id": "zurich-lindenhof",
+   "name": "Lindenhof",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "archaeological_site",
+   "secondaryCategories": [
+    "roman_empire",
+    "medieval_settlement"
+   ],
+   "coordinate": {
+    "latitude": 47.373,
+    "longitude": 8.5409
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "c. 15 BCE",
+    "end": "present"
+   },
+   "summary": "A moraine hill above the Limmat, now a public square shaded by lime trees. It was the site of a late Roman fort and later of a Carolingian and Ottonian royal palace (Pfalz).",
+   "significance": "The political core of early Zurich: Roman, Frankish and imperial power all sat on this hill.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Roman presence",
+     "kind": "in_use",
+     "range": {
+      "start": "c. 15 BCE",
+      "end": "4th century"
+     },
+     "summary": "Roman finds include the tombstone naming Turicum.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Late Roman fort",
+     "kind": "construction",
+     "range": {
+      "start": "4th century",
+      "end": "5th century"
+     },
+     "summary": "A fortification on the hilltop.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Royal palace (Pfalz)",
+     "kind": "in_use",
+     "range": {
+      "start": "9th century",
+      "end": "13th century"
+     },
+     "summary": "Carolingian and later Ottonian kings maintained a palace here.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Public square",
+     "kind": "in_use",
+     "range": {
+      "start": "13th century",
+      "end": "present"
+     },
+     "summary": "After the palace declined, the hill became an open space.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (de): Lindenhof (Zürich)",
+     "url": "https://de.wikipedia.org/wiki/Lindenhof_(Z%C3%BCrich)",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): History of Zürich",
+     "url": "https://en.wikipedia.org/wiki/History_of_Z%C3%BCrich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "de",
+    "title": "Lindenhof (Zürich)"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "zurich-fraumuenster",
+   "name": "Fraumünster",
+   "alternateNames": [
+    "Fraumuenster"
+   ],
+   "cityId": "zurich",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 47.3697,
+    "longitude": 8.5413
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "853",
+    "end": "present"
+   },
+   "summary": "A church of a former Benedictine convent founded in 853 by King Louis the German, whose daughter Hildegard became its first abbess. The abbesses long held important rights in the town, including the right to mint coins.",
+   "significance": "One of Zurich's founding institutions. In 1524 the last abbess handed the convent to the city during the Reformation. The choir windows by Marc Chagall were installed in 1970.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Convent founded",
+     "kind": "founding",
+     "range": {
+      "start": "853",
+      "end": "853"
+     },
+     "summary": "Founded by Louis the German for his daughter Hildegard.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Royal convent",
+     "kind": "in_use",
+     "range": {
+      "start": "853",
+      "end": "1524"
+     },
+     "summary": "A convent for noblewomen with extensive rights in Zurich.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Handed to the city",
+     "kind": "conversion",
+     "range": {
+      "start": "1524",
+      "end": "1524"
+     },
+     "summary": "Abbess Katharina von Zimmern transferred the convent to the city.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Protestant parish church",
+     "kind": "in_use",
+     "range": {
+      "start": "1524",
+      "end": "present"
+     },
+     "summary": "Used as a Reformed church.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Chagall windows",
+     "kind": "restoration",
+     "range": {
+      "start": "1970",
+      "end": "1970"
+     },
+     "summary": "Five stained-glass choir windows by Marc Chagall.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Louis the German",
+     "role": "Founder",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Hildegard",
+     "role": "First abbess",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Katharina von Zimmern",
+     "role": "Last abbess",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Marc Chagall",
+     "role": "Artist of the choir windows",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Fraumünster",
+     "url": "https://en.wikipedia.org/wiki/Fraum%C3%BCnster",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Fraumünster"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "zurich-grossmuenster",
+   "name": "Grossmünster",
+   "alternateNames": [
+    "Grossmuenster",
+    "Great Minster"
+   ],
+   "cityId": "zurich",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 47.37,
+    "longitude": 8.544
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "c. 1100",
+    "end": "present"
+   },
+   "summary": "A Romanesque church begun around 1100, with twin towers that define Zurich's skyline. According to medieval legend, Charlemagne founded an earlier church here at the graves of the city's patron saints Felix and Regula; that story is a tradition, not documented history.",
+   "significance": "Huldrych Zwingli began preaching here on 1 January 1519, launching the Reformation in Zurich, which spread through much of Switzerland and influenced Reformed Protestantism worldwide.",
+   "architecture": "Romanesque three-aisled basilica; the upper parts of the towers date from the late 15th century and their present tops were rebuilt after a fire in the 18th century.",
+   "phases": [
+    {
+     "title": "Romanesque church built",
+     "kind": "construction",
+     "range": {
+      "start": "c. 1100",
+      "end": "c. 1220"
+     },
+     "summary": "Construction of the present church.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Towers raised",
+     "kind": "construction",
+     "range": {
+      "start": "late 15th century",
+      "end": "late 15th century"
+     },
+     "summary": "Upper storeys added to the towers.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Centre of the Zurich Reformation",
+     "kind": "conversion",
+     "range": {
+      "start": "1519",
+      "end": "present"
+     },
+     "summary": "Zwingli and later Heinrich Bullinger preached here.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Tower tops rebuilt after fire",
+     "kind": "rebuilding",
+     "range": {
+      "start": "c. 1780s",
+      "end": "c. 1780s"
+     },
+     "summary": "The towers received their present tops after a fire in 1763.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [
+    {
+     "name": "Huldrych Zwingli",
+     "role": "Reformer, preacher from 1519",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Heinrich Bullinger",
+     "role": "Zwingli's successor from 1531",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Charlemagne",
+     "role": "Legendary founder",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Grossmünster",
+     "url": "https://en.wikipedia.org/wiki/Grossm%C3%BCnster",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Grossmünster"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": [
+    "reformation",
+    "charlemagne legend"
+   ]
+  },
+  {
+   "id": "zurich-st-peter",
+   "name": "St. Peter",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 47.3713,
+    "longitude": 8.5408
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "9th century",
+    "end": "present"
+   },
+   "summary": "Zurich's oldest parish church. Excavations found remains of early medieval predecessors; the present nave was rebuilt in the Baroque style in the early 18th century. Its tower carries clock faces about 8.7 m across, among the largest in Europe.",
+   "significance": "Rudolf Brun, the first mayor of Zurich, is buried in the tower; the writer Johann Caspar Lavater was pastor here.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Early medieval church",
+     "kind": "construction",
+     "range": {
+      "start": "9th century",
+      "end": "12th century"
+     },
+     "summary": "Earlier churches on the site.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Baroque nave",
+     "kind": "rebuilding",
+     "range": {
+      "start": "1705",
+      "end": "1706"
+     },
+     "summary": "The nave was rebuilt in its present form.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Rudolf Brun",
+     "role": "First mayor of Zurich, buried here",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Johann Caspar Lavater",
+     "role": "Pastor",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (de): St. Peter (Zürich)",
+     "url": "https://de.wikipedia.org/wiki/St._Peter_(Z%C3%BCrich)",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "de",
+    "title": "St. Peter (Zürich)"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "zurich-wasserkirche",
+   "name": "Wasserkirche",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 47.3696,
+    "longitude": 8.5436
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1479",
+    "end": "present"
+   },
+   "summary": "A late Gothic church built from 1479 to 1484 on what was then a small island in the Limmat, at the spot where, by legend, Felix and Regula were martyred.",
+   "significance": "After the Reformation the church was put to secular use, including for many years as the city library.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Late Gothic church built",
+     "kind": "construction",
+     "range": {
+      "start": "1479",
+      "end": "1484"
+     },
+     "summary": "Built on an island in the river.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Secular use after the Reformation",
+     "kind": "conversion",
+     "range": {
+      "start": "16th century",
+      "end": "20th century"
+     },
+     "summary": "Used for non-religious purposes, including as a library.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Wasserkirche",
+     "url": "https://en.wikipedia.org/wiki/Wasserkirche",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Wasserkirche"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "zurich-rathaus",
+   "name": "Rathaus (Town Hall)",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "historical_building",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 47.3717,
+    "longitude": 8.5427
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1694",
+    "end": "present"
+   },
+   "summary": "A Baroque town hall built from 1694 to 1698 on piers in the Limmat, replacing an older town hall on the same site.",
+   "significance": "Seat of the cantonal and city parliaments.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Baroque town hall built",
+     "kind": "construction",
+     "range": {
+      "start": "1694",
+      "end": "1698"
+     },
+     "summary": "Built over the river.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (de): Rathaus Zürich",
+     "url": "https://de.wikipedia.org/wiki/Rathaus_Z%C3%BCrich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "de",
+    "title": "Rathaus Zürich"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "zurich-predigerkirche",
+   "name": "Predigerkirche",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "religious_monument",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 47.3735,
+    "longitude": 8.5446
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "13th century",
+    "end": "present"
+   },
+   "summary": "The church of a Dominican friary founded in the 13th century. The friary was dissolved in the Reformation; its tall neo-Gothic spire was added around 1900.",
+   "significance": "One of the main Gothic churches of the old town; the Zurich Central Library stands on the friary's former grounds.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Dominican friary",
+     "kind": "in_use",
+     "range": {
+      "start": "13th century",
+      "end": "1524"
+     },
+     "summary": "A friary of the Dominican order.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Dissolved in the Reformation",
+     "kind": "conversion",
+     "range": {
+      "start": "1524",
+      "end": "1524"
+     },
+     "summary": "The friary was closed.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Neo-Gothic spire",
+     "kind": "construction",
+     "range": {
+      "start": "c. 1900",
+      "end": "c. 1900"
+     },
+     "summary": "The tower received its spire.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (de): Predigerkirche (Zürich)",
+     "url": "https://de.wikipedia.org/wiki/Predigerkirche_(Z%C3%BCrich)",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "de",
+    "title": "Predigerkirche (Zürich)"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "zurich-city-walls",
+   "name": "Medieval city fortifications",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "fortification",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 47.374,
+    "longitude": 8.544
+   },
+   "locationPrecision": "representative",
+   "existence": {
+    "start": "13th century",
+    "end": "19th century"
+   },
+   "summary": "Medieval Zurich was enclosed by walls, towers and moats on both banks of the Limmat. Most of the fortifications were demolished in the 19th century to let the city expand.",
+   "significance": "The outline of the walls still shapes the old town's streets. The course of the walls is not drawn on the map: only a representative point is shown until a sourced outline is imported.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Medieval walls",
+     "kind": "in_use",
+     "range": {
+      "start": "13th century",
+      "end": "17th century"
+     },
+     "summary": "Walls and gates around the medieval town.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Demolition",
+     "kind": "demolition",
+     "range": {
+      "start": "1830s",
+      "end": "19th century"
+     },
+     "summary": "Demolition began in the 1830s.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): History of Zürich",
+     "url": "https://en.wikipedia.org/wiki/History_of_Z%C3%BCrich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (de): Schanzengraben",
+     "url": "https://de.wikipedia.org/wiki/Schanzengraben",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "History of Zürich"
+   },
+   "isLost": true,
+   "provenance": "curated_seed",
+   "tags": [
+    "walls"
+   ]
+  },
+  {
+   "id": "zurich-schanzengraben",
+   "name": "Schanzengraben",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "fortification",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 47.369,
+    "longitude": 8.5355
+   },
+   "locationPrecision": "representative",
+   "existence": {
+    "start": "17th century",
+    "end": "present"
+   },
+   "summary": "A water-filled moat that is a surviving part of Zurich's 17th-century Baroque fortifications. Today it is a quiet canal with a footpath.",
+   "significance": "One of the few visible remains of the city's early modern defences.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Baroque fortification",
+     "kind": "construction",
+     "range": {
+      "start": "17th century",
+      "end": "17th century"
+     },
+     "summary": "Built as part of a new ring of bastions.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Canal and promenade",
+     "kind": "in_use",
+     "range": {
+      "start": "19th century",
+      "end": "present"
+     },
+     "summary": "The bastions were removed but the moat was kept.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (de): Schanzengraben",
+     "url": "https://de.wikipedia.org/wiki/Schanzengraben",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "de",
+    "title": "Schanzengraben"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "zurich-bahnhofstrasse",
+   "name": "Bahnhofstrasse",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "infrastructure",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 47.3707,
+    "longitude": 8.5394
+   },
+   "locationPrecision": "representative",
+   "existence": {
+    "start": "1864",
+    "end": "present"
+   },
+   "summary": "A street laid out from the 1860s along the line of the filled-in Fröschengraben, the old moat outside the western city wall, linking the new railway station to the lake.",
+   "significance": "Its route records the city's former western edge. It became one of Europe's best-known shopping and banking streets.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Street laid out",
+     "kind": "construction",
+     "range": {
+      "start": "1864",
+      "end": "1867"
+     },
+     "summary": "The moat was filled and the street built.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Bahnhofstrasse",
+     "url": "https://en.wikipedia.org/wiki/Bahnhofstrasse",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Bahnhofstrasse"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "zurich-hauptbahnhof",
+   "name": "Zurich main station",
+   "alternateNames": [
+    "Zürich HB",
+    "Zurich HB"
+   ],
+   "cityId": "zurich",
+   "category": "infrastructure",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 47.3779,
+    "longitude": 8.5402
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1847",
+    "end": "present"
+   },
+   "summary": "Terminus of the Swiss Northern Railway, Switzerland's first railway line entirely within the country, which opened to Baden in 1847. The present station hall was completed in 1871.",
+   "significance": "The start of the Swiss railway age and of Zurich's growth as a transport hub.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "First station",
+     "kind": "construction",
+     "range": {
+      "start": "1847",
+      "end": "1847"
+     },
+     "summary": "Terminus of the line to Baden.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Present station building",
+     "kind": "rebuilding",
+     "range": {
+      "start": "1865",
+      "end": "1871"
+     },
+     "summary": "Built to designs by Jakob Friedrich Wanner.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Alfred Escher",
+     "role": "Railway pioneer; his monument stands in front of the station",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Zürich Hauptbahnhof",
+     "url": "https://en.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Zürich Hauptbahnhof"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "zurich-eth",
+   "name": "ETH Zurich main building",
+   "alternateNames": [],
+   "cityId": "zurich",
+   "category": "historical_building",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 47.3764,
+    "longitude": 8.5481
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1858",
+    "end": "present"
+   },
+   "summary": "Main building of the Federal Polytechnic School, founded in 1855, built from 1858 to 1864 to designs by Gottfried Semper.",
+   "significance": "Home of a university whose staff and alumni include many Nobel laureates; a landmark of 19th-century Swiss modernisation.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Semper building",
+     "kind": "construction",
+     "range": {
+      "start": "1858",
+      "end": "1864"
+     },
+     "summary": "Main building constructed.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Gottfried Semper",
+     "role": "Architect",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): ETH Zurich",
+     "url": "https://en.wikipedia.org/wiki/ETH_Zurich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "ETH Zurich"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-zurich-853",
+   "title": "Fraumünster convent founded",
+   "summary": "Louis the German founds the convent and gives it to his daughter Hildegard.",
+   "date": {
+    "start": "853",
+    "end": "853"
+   },
+   "cityId": "zurich",
+   "placeId": "zurich-fraumuenster",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "religious",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Fraumünster",
+     "url": "https://en.wikipedia.org/wiki/Fraum%C3%BCnster",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-zurich-1218",
+   "title": "Zurich becomes an imperial city",
+   "summary": "After the House of Zähringen dies out, Zurich comes directly under the Emperor (imperial immediacy).",
+   "date": {
+    "start": "1218",
+    "end": "1218"
+   },
+   "cityId": "zurich",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 47.3717,
+    "longitude": 8.5423
+   },
+   "locationPrecision": "area",
+   "category": "political",
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): History of Zürich",
+     "url": "https://en.wikipedia.org/wiki/History_of_Z%C3%BCrich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-zurich-1336",
+   "title": "Rudolf Brun's guild constitution",
+   "summary": "Rudolf Brun takes power and introduces a constitution that gives the craft guilds a share of government.",
+   "date": {
+    "start": "1336",
+    "end": "1336"
+   },
+   "cityId": "zurich",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 47.3717,
+    "longitude": 8.5423
+   },
+   "locationPrecision": "area",
+   "category": "political",
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): History of Zürich",
+     "url": "https://en.wikipedia.org/wiki/History_of_Z%C3%BCrich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Rudolf Brun",
+     "url": "https://en.wikipedia.org/wiki/Rudolf_Brun",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-zurich-1351",
+   "title": "Zurich joins the Swiss Confederacy",
+   "summary": "Zurich enters an alliance with the Confederates.",
+   "date": {
+    "start": "1351",
+    "end": "1351"
+   },
+   "cityId": "zurich",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 47.3717,
+    "longitude": 8.5423
+   },
+   "locationPrecision": "area",
+   "category": "political",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): History of Zürich",
+     "url": "https://en.wikipedia.org/wiki/History_of_Z%C3%BCrich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-zurich-1519",
+   "title": "Zwingli begins preaching at the Grossmünster",
+   "summary": "On 1 January 1519 Huldrych Zwingli starts his ministry, beginning the Reformation in Zurich.",
+   "date": {
+    "start": "1519",
+    "end": "1519"
+   },
+   "cityId": "zurich",
+   "placeId": "zurich-grossmuenster",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "religious",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Huldrych Zwingli",
+     "url": "https://en.wikipedia.org/wiki/Huldrych_Zwingli",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Grossmünster",
+     "url": "https://en.wikipedia.org/wiki/Grossm%C3%BCnster",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-zurich-1524",
+   "title": "The Fraumünster convent is handed to the city",
+   "summary": "Abbess Katharina von Zimmern transfers the convent and its rights to the city.",
+   "date": {
+    "start": "1524",
+    "end": "1524"
+   },
+   "cityId": "zurich",
+   "placeId": "zurich-fraumuenster",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "religious",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Fraumünster",
+     "url": "https://en.wikipedia.org/wiki/Fraum%C3%BCnster",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Katharina von Zimmern",
+     "url": "https://en.wikipedia.org/wiki/Katharina_von_Zimmern",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-zurich-1847",
+   "title": "First Swiss railway line opens",
+   "summary": "The Swiss Northern Railway opens between Zurich and Baden.",
+   "date": {
+    "start": "1847",
+    "end": "1847"
+   },
+   "cityId": "zurich",
+   "placeId": "zurich-hauptbahnhof",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "technological",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Swiss Northern Railway",
+     "url": "https://en.wikipedia.org/wiki/Swiss_Northern_Railway",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Zürich Hauptbahnhof",
+     "url": "https://en.wikipedia.org/wiki/Z%C3%BCrich_Hauptbahnhof",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-zurich-1855",
+   "title": "Federal Polytechnic School founded",
+   "summary": "The federal government founds the polytechnic school that becomes ETH Zurich.",
+   "date": {
+    "start": "1855",
+    "end": "1855"
+   },
+   "cityId": "zurich",
+   "placeId": "zurich-eth",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "cultural",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): ETH Zurich",
+     "url": "https://en.wikipedia.org/wiki/ETH_Zurich",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  }
+ ],
+ "periods": [],
+ "civilizations": [],
+ "collections": []
+}

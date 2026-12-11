@@ -1,0 +1,1465 @@
+{
+ "metadata": {
+  "datasetVersion": "2026.12-seed.1",
+  "provenance": "curated_seed",
+  "description": "Hand-curated demonstration dataset. Every record cites public sources; coordinates and source links are pending machine verification (tools/verify_seed.py).",
+  "curationNotes": [
+   "Coordinates are hand-entered approximations (about ±150 m for buildings) and are shown with an uncertainty indicator.",
+   "Traditional and legendary dates are labelled as historical interpretation.",
+   "No territorial borders are included; political control is given as dated text spans."
+  ]
+ },
+ "cities": [],
+ "places": [],
+ "events": [],
+ "periods": [
+  {
+   "id": "bronze-age",
+   "name": "Bronze Age",
+   "range": {
+    "start": "c. 3300 BCE",
+    "end": "c. 1200 BCE"
+   },
+   "region": "Europe & Near East",
+   "summary": "Bronze tools and weapons spread; the first cities, states and writing systems appear in the Near East."
+  },
+  {
+   "id": "iron-age",
+   "name": "Iron Age",
+   "range": {
+    "start": "c. 1200 BCE",
+    "end": "c. 500 BCE"
+   },
+   "region": "Europe & Near East",
+   "summary": "Iron working spreads after the collapse of Late Bronze Age states. In central Europe the conventional end date is later."
+  },
+  {
+   "id": "classical-antiquity",
+   "name": "Classical Antiquity",
+   "range": {
+    "start": "c. 800 BCE",
+    "end": "c. 500"
+   },
+   "region": "Mediterranean",
+   "summary": "The age of Greek city-states, the Hellenistic kingdoms and Rome."
+  },
+  {
+   "id": "late-antiquity",
+   "name": "Late Antiquity",
+   "range": {
+    "start": "c. 250",
+    "end": "c. 750"
+   },
+   "region": "Mediterranean & Europe",
+   "summary": "The transformation of the Roman world, the rise of Christianity and Islam."
+  },
+  {
+   "id": "early-middle-ages",
+   "name": "Early Middle Ages",
+   "range": {
+    "start": "c. 500",
+    "end": "c. 1000"
+   },
+   "region": "Europe",
+   "summary": "Post-Roman kingdoms and the Carolingian empire."
+  },
+  {
+   "id": "high-middle-ages",
+   "name": "High Middle Ages",
+   "range": {
+    "start": "c. 1000",
+    "end": "c. 1300"
+   },
+   "region": "Europe",
+   "summary": "Population growth, new towns, cathedrals and crusades."
+  },
+  {
+   "id": "late-middle-ages",
+   "name": "Late Middle Ages",
+   "range": {
+    "start": "c. 1300",
+    "end": "c. 1500"
+   },
+   "region": "Europe",
+   "summary": "Plague, war and the beginnings of the Renaissance."
+  },
+  {
+   "id": "early-modern",
+   "name": "Early Modern Period",
+   "range": {
+    "start": "c. 1500",
+    "end": "c. 1800"
+   },
+   "region": "Europe",
+   "summary": "Reformation, global exploration, and the rise of states."
+  },
+  {
+   "id": "long-19th-century",
+   "name": "Long 19th Century",
+   "range": {
+    "start": "1789",
+    "end": "1914"
+   },
+   "region": "Europe",
+   "summary": "Revolutions, industrialisation, nationalism and empire."
+  },
+  {
+   "id": "contemporary",
+   "name": "Contemporary Era",
+   "range": {
+    "start": "1914",
+    "end": "present"
+   },
+   "region": "Global",
+   "summary": "World wars, decolonisation and globalisation."
+  }
+ ],
+ "civilizations": [
+  {
+   "id": "egypt-old-kingdom",
+   "name": "Old Kingdom of Egypt",
+   "range": {
+    "start": "c. 2686 BCE",
+    "end": "c. 2181 BCE"
+   },
+   "regions": [
+    "africa"
+   ],
+   "summary": "The age of the pyramid builders.",
+   "geographicalExtent": "The Nile valley and delta.",
+   "capitalName": "Memphis",
+   "capital": {
+    "latitude": 29.8447,
+    "longitude": 31.2503
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Old Kingdom of Egypt",
+     "url": "https://en.wikipedia.org/wiki/Old_Kingdom_of_Egypt",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "indus-valley",
+   "name": "Indus Valley Civilisation (mature phase)",
+   "range": {
+    "start": "c. 2600 BCE",
+    "end": "c. 1900 BCE"
+   },
+   "regions": [
+    "south_asia"
+   ],
+   "summary": "Planned cities with drainage and standard weights; its script is undeciphered.",
+   "geographicalExtent": "Indus river system in present-day Pakistan and north-west India.",
+   "capitalName": "Mohenjo-daro (one of several major cities)",
+   "capital": {
+    "latitude": 27.3292,
+    "longitude": 68.1389
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Indus Valley Civilisation",
+     "url": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "akkadian-empire",
+   "name": "Akkadian Empire",
+   "range": {
+    "start": "c. 2334 BCE",
+    "end": "c. 2154 BCE"
+   },
+   "regions": [
+    "west_asia"
+   ],
+   "summary": "Often described as the first empire, founded by Sargon of Akkad.",
+   "geographicalExtent": "Mesopotamia. The location of its capital, Akkad, has not been identified.",
+   "capitalName": "Akkad (location unknown)",
+   "capital": null,
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Akkadian Empire",
+     "url": "https://en.wikipedia.org/wiki/Akkadian_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "shang",
+   "name": "Shang dynasty",
+   "range": {
+    "start": "c. 1600 BCE",
+    "end": "c. 1046 BCE"
+   },
+   "regions": [
+    "east_asia"
+   ],
+   "summary": "The earliest Chinese dynasty attested by contemporary writing (oracle bones).",
+   "geographicalExtent": "Yellow River valley.",
+   "capitalName": "Yin (Anyang), late capital",
+   "capital": {
+    "latitude": 36.1236,
+    "longitude": 114.3189
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Shang dynasty",
+     "url": "https://en.wikipedia.org/wiki/Shang_dynasty",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "mycenaean",
+   "name": "Mycenaean Greece",
+   "range": {
+    "start": "c. 1600 BCE",
+    "end": "c. 1100 BCE"
+   },
+   "regions": [
+    "europe"
+   ],
+   "summary": "Bronze Age Greek palace states.",
+   "geographicalExtent": "Mainland Greece and the Aegean.",
+   "capitalName": "Mycenae (one of several centres)",
+   "capital": {
+    "latitude": 37.7308,
+    "longitude": 22.7564
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Mycenaean Greece",
+     "url": "https://en.wikipedia.org/wiki/Mycenaean_Greece",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "achaemenid",
+   "name": "Achaemenid Empire",
+   "range": {
+    "start": "550 BCE",
+    "end": "330 BCE"
+   },
+   "regions": [
+    "west_asia",
+    "central_asia",
+    "africa"
+   ],
+   "summary": "The first Persian empire, founded by Cyrus the Great.",
+   "geographicalExtent": "From the Aegean and Egypt to the Indus.",
+   "capitalName": null,
+   "capital": null,
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Achaemenid Empire",
+     "url": "https://en.wikipedia.org/wiki/Achaemenid_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "maurya",
+   "name": "Maurya Empire",
+   "range": {
+    "start": "c. 322 BCE",
+    "end": "c. 185 BCE"
+   },
+   "regions": [
+    "south_asia"
+   ],
+   "summary": "Unified much of the Indian subcontinent; Ashoka's edicts promoted Buddhist ethics.",
+   "geographicalExtent": "Most of the Indian subcontinent.",
+   "capitalName": "Pataliputra (Patna)",
+   "capital": {
+    "latitude": 25.5941,
+    "longitude": 85.1376
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Maurya Empire",
+     "url": "https://en.wikipedia.org/wiki/Maurya_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "roman-republic",
+   "name": "Roman Republic",
+   "range": {
+    "start": "509 BCE",
+    "end": "27 BCE"
+   },
+   "regions": [
+    "europe"
+   ],
+   "summary": "Rome governed by elected magistrates and the Senate.",
+   "geographicalExtent": "From the city of Rome to the whole Mediterranean.",
+   "capitalName": "Rome",
+   "capital": {
+    "latitude": 41.8933,
+    "longitude": 12.4829
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Roman Republic",
+     "url": "https://en.wikipedia.org/wiki/Roman_Republic",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "han",
+   "name": "Han dynasty",
+   "range": {
+    "start": "202 BCE",
+    "end": "220"
+   },
+   "regions": [
+    "east_asia"
+   ],
+   "summary": "A formative Chinese imperial dynasty; the Silk Road routes developed.",
+   "geographicalExtent": "China and adjacent regions.",
+   "capitalName": "Chang'an (Western Han)",
+   "capital": {
+    "latitude": 34.2658,
+    "longitude": 108.9541
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Han dynasty",
+     "url": "https://en.wikipedia.org/wiki/Han_dynasty",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "roman-empire",
+   "name": "Roman Empire",
+   "range": {
+    "start": "27 BCE",
+    "end": "476"
+   },
+   "regions": [
+    "europe",
+    "west_asia",
+    "africa"
+   ],
+   "summary": "Rule by emperors from Augustus; the western half ended in 476, the eastern continued as the Byzantine Empire.",
+   "geographicalExtent": "The Mediterranean basin and much of western Europe.",
+   "capitalName": "Rome",
+   "capital": {
+    "latitude": 41.8933,
+    "longitude": 12.4829
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Roman Empire",
+     "url": "https://en.wikipedia.org/wiki/Roman_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "aksum",
+   "name": "Kingdom of Aksum",
+   "range": {
+    "start": "c. 100",
+    "end": "c. 940"
+   },
+   "regions": [
+    "africa"
+   ],
+   "summary": "A trading power of the Red Sea that adopted Christianity in the 4th century.",
+   "geographicalExtent": "Present-day Eritrea and northern Ethiopia.",
+   "capitalName": "Aksum",
+   "capital": {
+    "latitude": 14.1211,
+    "longitude": 38.7234
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Kingdom of Aksum",
+     "url": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "sasanian",
+   "name": "Sasanian Empire",
+   "range": {
+    "start": "224",
+    "end": "651"
+   },
+   "regions": [
+    "west_asia",
+    "central_asia"
+   ],
+   "summary": "The last pre-Islamic Persian empire.",
+   "geographicalExtent": "Iran, Mesopotamia and neighbouring regions.",
+   "capitalName": "Ctesiphon",
+   "capital": {
+    "latitude": 33.0936,
+    "longitude": 44.5808
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Sasanian Empire",
+     "url": "https://en.wikipedia.org/wiki/Sasanian_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "gupta",
+   "name": "Gupta Empire",
+   "range": {
+    "start": "c. 320",
+    "end": "c. 550"
+   },
+   "regions": [
+    "south_asia"
+   ],
+   "summary": "A classical age of Indian science, art and literature.",
+   "geographicalExtent": "Northern India.",
+   "capitalName": null,
+   "capital": null,
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Gupta Empire",
+     "url": "https://en.wikipedia.org/wiki/Gupta_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "byzantine-empire",
+   "name": "Byzantine Empire",
+   "range": {
+    "start": "330",
+    "end": "1453"
+   },
+   "regions": [
+    "europe",
+    "west_asia"
+   ],
+   "summary": "The eastern Roman Empire, ruled from Constantinople. Historians date its start variously (330, 395 or later).",
+   "geographicalExtent": "The eastern Mediterranean, at its height also Italy and North Africa.",
+   "capitalName": "Constantinople",
+   "capital": {
+    "latitude": 41.0082,
+    "longitude": 28.9784
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Byzantine Empire",
+     "url": "https://en.wikipedia.org/wiki/Byzantine_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "frankish-realm",
+   "name": "Frankish realm",
+   "range": {
+    "start": "481",
+    "end": "843"
+   },
+   "regions": [
+    "europe"
+   ],
+   "summary": "The kingdom of the Franks under the Merovingians and Carolingians.",
+   "geographicalExtent": "Gaul, western Germany and, under Charlemagne, much of western Europe.",
+   "capitalName": null,
+   "capital": null,
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Francia",
+     "url": "https://en.wikipedia.org/wiki/Francia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "tang",
+   "name": "Tang dynasty",
+   "range": {
+    "start": "618",
+    "end": "907"
+   },
+   "regions": [
+    "east_asia"
+   ],
+   "summary": "A cosmopolitan Chinese dynasty at the eastern end of the Silk Road.",
+   "geographicalExtent": "China and parts of Central Asia.",
+   "capitalName": "Chang'an",
+   "capital": {
+    "latitude": 34.2658,
+    "longitude": 108.9541
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Tang dynasty",
+     "url": "https://en.wikipedia.org/wiki/Tang_dynasty",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "first-bulgarian-empire",
+   "name": "First Bulgarian Empire",
+   "range": {
+    "start": "681",
+    "end": "1018"
+   },
+   "regions": [
+    "europe"
+   ],
+   "summary": "A major Balkan power that adopted Christianity in 864.",
+   "geographicalExtent": "The eastern and central Balkans.",
+   "capitalName": "Pliska, later Preslav",
+   "capital": null,
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): First Bulgarian Empire",
+     "url": "https://en.wikipedia.org/wiki/First_Bulgarian_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "abbasid",
+   "name": "Abbasid Caliphate",
+   "range": {
+    "start": "750",
+    "end": "1258"
+   },
+   "regions": [
+    "west_asia",
+    "africa"
+   ],
+   "summary": "An Islamic caliphate centred on Baghdad, a hub of scholarship.",
+   "geographicalExtent": "From North Africa to Central Asia at its height.",
+   "capitalName": "Baghdad",
+   "capital": {
+    "latitude": 33.3152,
+    "longitude": 44.3661
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Abbasid Caliphate",
+     "url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "papal-states",
+   "name": "Papal States",
+   "range": {
+    "start": "756",
+    "end": "1870"
+   },
+   "regions": [
+    "europe"
+   ],
+   "summary": "Territories in Italy under the direct rule of the pope.",
+   "geographicalExtent": "Central Italy.",
+   "capitalName": "Rome",
+   "capital": {
+    "latitude": 41.9022,
+    "longitude": 12.4539
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Papal States",
+     "url": "https://en.wikipedia.org/wiki/Papal_States",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "holy-roman-empire",
+   "name": "Holy Roman Empire",
+   "range": {
+    "start": "800",
+    "end": "1806"
+   },
+   "regions": [
+    "europe"
+   ],
+   "summary": "A complex of territories in central Europe under an elected emperor. Its start is dated to 800 or 962.",
+   "geographicalExtent": "Central Europe, including present-day Germany, Austria, Switzerland and northern Italy.",
+   "capitalName": null,
+   "capital": null,
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Holy Roman Empire",
+     "url": "https://en.wikipedia.org/wiki/Holy_Roman_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "khmer",
+   "name": "Khmer Empire",
+   "range": {
+    "start": "802",
+    "end": "1431"
+   },
+   "regions": [
+    "southeast_asia"
+   ],
+   "summary": "Builders of Angkor.",
+   "geographicalExtent": "Mainland Southeast Asia.",
+   "capitalName": "Angkor",
+   "capital": {
+    "latitude": 13.4125,
+    "longitude": 103.867
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Khmer Empire",
+     "url": "https://en.wikipedia.org/wiki/Khmer_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "song",
+   "name": "Song dynasty",
+   "range": {
+    "start": "960",
+    "end": "1279"
+   },
+   "regions": [
+    "east_asia"
+   ],
+   "summary": "An era of printing, paper money and urban growth in China.",
+   "geographicalExtent": "China.",
+   "capitalName": "Kaifeng (Northern Song)",
+   "capital": {
+    "latitude": 34.7972,
+    "longitude": 114.3076
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Song dynasty",
+     "url": "https://en.wikipedia.org/wiki/Song_dynasty",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "great-zimbabwe",
+   "name": "Kingdom of Zimbabwe",
+   "range": {
+    "start": "c. 1100",
+    "end": "c. 1450"
+   },
+   "regions": [
+    "africa"
+   ],
+   "summary": "A southern African trading state known for its stone city.",
+   "geographicalExtent": "Present-day Zimbabwe.",
+   "capitalName": "Great Zimbabwe",
+   "capital": {
+    "latitude": -20.2675,
+    "longitude": 30.9338
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Great Zimbabwe",
+     "url": "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "second-bulgarian-empire",
+   "name": "Second Bulgarian Empire",
+   "range": {
+    "start": "1185",
+    "end": "1396"
+   },
+   "regions": [
+    "europe"
+   ],
+   "summary": "A restored Bulgarian state centred on Tarnovo.",
+   "geographicalExtent": "The Balkans.",
+   "capitalName": "Tarnovo",
+   "capital": {
+    "latitude": 43.0757,
+    "longitude": 25.6172
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Second Bulgarian Empire",
+     "url": "https://en.wikipedia.org/wiki/Second_Bulgarian_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "mongol-empire",
+   "name": "Mongol Empire",
+   "range": {
+    "start": "1206",
+    "end": "1368"
+   },
+   "regions": [
+    "central_asia",
+    "east_asia",
+    "west_asia",
+    "europe"
+   ],
+   "summary": "The largest contiguous land empire, founded by Genghis Khan.",
+   "geographicalExtent": "From Korea to eastern Europe at its height.",
+   "capitalName": "Karakorum (from 1235)",
+   "capital": {
+    "latitude": 47.1975,
+    "longitude": 102.8238
+   },
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Mongol Empire",
+     "url": "https://en.wikipedia.org/wiki/Mongol_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "latin-empire",
+   "name": "Latin Empire",
+   "range": {
+    "start": "1204",
+    "end": "1261"
+   },
+   "regions": [
+    "europe"
+   ],
+   "summary": "The crusader state established after the sack of Constantinople.",
+   "geographicalExtent": "Constantinople and parts of Greece.",
+   "capitalName": "Constantinople",
+   "capital": {
+    "latitude": 41.0082,
+    "longitude": 28.9784
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Latin Empire",
+     "url": "https://en.wikipedia.org/wiki/Latin_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "mali-empire",
+   "name": "Mali Empire",
+   "range": {
+    "start": "c. 1235",
+    "end": "c. 1600"
+   },
+   "regions": [
+    "africa"
+   ],
+   "summary": "A West African empire enriched by the gold trade; ruled by Mansa Musa.",
+   "geographicalExtent": "The Sahel of West Africa.",
+   "capitalName": "Capital location debated",
+   "capital": null,
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Mali Empire",
+     "url": "https://en.wikipedia.org/wiki/Mali_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "ottoman-empire",
+   "name": "Ottoman Empire",
+   "range": {
+    "start": "c. 1299",
+    "end": "1922"
+   },
+   "regions": [
+    "west_asia",
+    "europe",
+    "africa"
+   ],
+   "summary": "A Turkish dynasty's empire that took Constantinople in 1453.",
+   "geographicalExtent": "Anatolia, the Balkans, the Middle East and North Africa at its height.",
+   "capitalName": "Constantinople (from 1453)",
+   "capital": {
+    "latitude": 41.0082,
+    "longitude": 28.9784
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Ottoman Empire",
+     "url": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "old-swiss-confederacy",
+   "name": "Old Swiss Confederacy",
+   "range": {
+    "start": "1291",
+    "end": "1798"
+   },
+   "regions": [
+    "europe"
+   ],
+   "summary": "A loose alliance of Alpine and Swiss Plateau communities.",
+   "geographicalExtent": "Present-day Switzerland.",
+   "capitalName": null,
+   "capital": null,
+   "evidence": "historical_interpretation",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Old Swiss Confederacy",
+     "url": "https://en.wikipedia.org/wiki/Old_Swiss_Confederacy",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "ming",
+   "name": "Ming dynasty",
+   "range": {
+    "start": "1368",
+    "end": "1644"
+   },
+   "regions": [
+    "east_asia"
+   ],
+   "summary": "Builders of much of the present Great Wall and the Forbidden City.",
+   "geographicalExtent": "China.",
+   "capitalName": "Beijing (from 1421)",
+   "capital": {
+    "latitude": 39.9163,
+    "longitude": 116.3972
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Ming dynasty",
+     "url": "https://en.wikipedia.org/wiki/Ming_dynasty",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "aztec",
+   "name": "Aztec Empire",
+   "range": {
+    "start": "1428",
+    "end": "1521"
+   },
+   "regions": [
+    "americas"
+   ],
+   "summary": "The Triple Alliance centred on Tenochtitlan.",
+   "geographicalExtent": "Central Mexico.",
+   "capitalName": "Tenochtitlan",
+   "capital": {
+    "latitude": 19.4326,
+    "longitude": -99.1332
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Aztec Empire",
+     "url": "https://en.wikipedia.org/wiki/Aztec_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "inca",
+   "name": "Inca Empire",
+   "range": {
+    "start": "1438",
+    "end": "1533"
+   },
+   "regions": [
+    "americas"
+   ],
+   "summary": "The largest empire of the pre-Columbian Americas.",
+   "geographicalExtent": "The Andes of South America.",
+   "capitalName": "Cusco",
+   "capital": {
+    "latitude": -13.532,
+    "longitude": -71.9675
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Inca Empire",
+     "url": "https://en.wikipedia.org/wiki/Inca_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "mughal",
+   "name": "Mughal Empire",
+   "range": {
+    "start": "1526",
+    "end": "1857"
+   },
+   "regions": [
+    "south_asia"
+   ],
+   "summary": "A dynasty that ruled much of South Asia; builders of the Taj Mahal.",
+   "geographicalExtent": "Northern and central India.",
+   "capitalName": null,
+   "capital": null,
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Mughal Empire",
+     "url": "https://en.wikipedia.org/wiki/Mughal_Empire",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "qing",
+   "name": "Qing dynasty",
+   "range": {
+    "start": "1644",
+    "end": "1912"
+   },
+   "regions": [
+    "east_asia"
+   ],
+   "summary": "The last imperial dynasty of China.",
+   "geographicalExtent": "China, Mongolia, Tibet and Xinjiang.",
+   "capitalName": "Beijing",
+   "capital": {
+    "latitude": 39.9163,
+    "longitude": 116.3972
+   },
+   "evidence": "documented_fact",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Qing dynasty",
+     "url": "https://en.wikipedia.org/wiki/Qing_dynasty",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "id": "col-constantinople",
+   "title": "The history of Constantinople",
+   "subtitle": "From Byzantion to Istanbul",
+   "theme": "Great empires",
+   "items": [
+    {
+     "kind": "event",
+     "id": "ev-istanbul-657bce",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-hippodrome",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-istanbul-330",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-column-constantine",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-great-palace",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-valens-aqueduct",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-theodosian-walls",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-istanbul-532",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-hagia-sophia",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-basilica-cistern",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-istanbul-1204",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-chora",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-galata-tower",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-istanbul-1453",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-topkapi",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-suleymaniye",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-dolmabahce",
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "col-rome-rise-fall",
+   "title": "The rise and fall of the Roman Empire",
+   "subtitle": "Rome and its provinces in the demo cities",
+   "theme": "Roman world",
+   "items": [
+    {
+     "kind": "event",
+     "id": "ev-rome-753bce",
+     "note": "Legendary beginning"
+    },
+    {
+     "kind": "place",
+     "id": "rome-palatine",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "rome-forum",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-rome-44bce",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "zurich-turicum",
+     "note": "A provincial customs post"
+    },
+    {
+     "kind": "place",
+     "id": "rome-pantheon",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-rome-64",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "rome-colosseum",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "rome-trajans-column",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "sofia-serdica",
+     "note": "A late Roman imperial city"
+    },
+    {
+     "kind": "place",
+     "id": "rome-aurelian-walls",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-istanbul-330",
+     "note": "A new capital in the east"
+    },
+    {
+     "kind": "event",
+     "id": "ev-rome-410",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-sofia-447",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "rome-baths-caracalla",
+     "note": "Abandoned in 537"
+    }
+   ]
+  },
+  {
+   "id": "col-christianity",
+   "title": "The history of Christianity in Europe",
+   "subtitle": "Toleration, councils, schism and reformation",
+   "theme": "Religion and cultural history",
+   "items": [
+    {
+     "kind": "event",
+     "id": "ev-sofia-311",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "rome-old-st-peters",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "sofia-rotunda",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-sofia-343",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-istanbul-381",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-hagia-sophia",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "sofia-st-sofia",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-rome-609",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-rome-800",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "zurich-fraumuenster",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "sofia-boyana",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-chora",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-zurich-1519",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "zurich-grossmuenster",
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "col-lost",
+   "title": "Lost and hidden places",
+   "subtitle": "Buildings and sites that have disappeared or lie underground",
+   "theme": "Lost cities",
+   "items": [
+    {
+     "kind": "place",
+     "id": "zurich-pile-dwellings",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "rome-temple-jupiter",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "rome-old-st-peters",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-great-palace",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "sofia-amphitheatre",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "zurich-city-walls",
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "col-origins",
+   "title": "The origins of modern European cities",
+   "subtitle": "What lies beneath four city centres",
+   "theme": "Architecture",
+   "items": [
+    {
+     "kind": "place",
+     "id": "zurich-pile-dwellings",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "zurich-lindenhof",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "sofia-serdica",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "rome-palatine",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-istanbul-657bce",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "zurich-bahnhofstrasse",
+     "note": "A moat becomes a boulevard"
+    }
+   ]
+  },
+  {
+   "id": "col-walls",
+   "title": "Walls and defences",
+   "subtitle": "How four cities protected themselves",
+   "theme": "Wars and revolutions",
+   "items": [
+    {
+     "kind": "place",
+     "id": "rome-aurelian-walls",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-theodosian-walls",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "rome-castel-sant-angelo",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "istanbul-galata-tower",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "zurich-city-walls",
+     "note": null
+    },
+    {
+     "kind": "place",
+     "id": "zurich-schanzengraben",
+     "note": null
+    },
+    {
+     "kind": "event",
+     "id": "ev-rome-1870",
+     "note": null
+    }
+   ]
+  }
+ ]
+}

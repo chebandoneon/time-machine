@@ -1,0 +1,1278 @@
+{
+ "metadata": {
+  "datasetVersion": "2026.12-seed.1",
+  "provenance": "curated_seed",
+  "description": "Hand-curated demonstration dataset. Every record cites public sources; coordinates and source links are pending machine verification (tools/verify_seed.py).",
+  "curationNotes": [
+   "Coordinates are hand-entered approximations (about ±150 m for buildings) and are shown with an uncertainty indicator.",
+   "Traditional and legendary dates are labelled as historical interpretation.",
+   "No territorial borders are included; political control is given as dated text spans."
+  ]
+ },
+ "cities": [
+  {
+   "id": "sofia",
+   "name": "Sofia",
+   "country": "Bulgaria",
+   "coordinate": {
+    "latitude": 42.6977,
+    "longitude": 23.3219
+   },
+   "viewSpanMeters": 3200,
+   "summary": "Sofia stands on the site of Serdica, a Thracian and then Roman city at the foot of Mount Vitosha. It was a late Roman provincial capital, a Byzantine and Bulgarian stronghold, an Ottoman administrative centre, and since 1879 the capital of modern Bulgaria. Roman streets lie directly beneath today's city centre.",
+   "historicalNames": [
+    {
+     "name": "Serdica",
+     "range": {
+      "start": "1st century",
+      "end": "9th century"
+     }
+    },
+    {
+     "name": "Sredets",
+     "range": {
+      "start": "809",
+      "end": "14th century"
+     }
+    },
+    {
+     "name": "Sofia",
+     "range": {
+      "start": "14th century",
+      "end": "present"
+     }
+    }
+   ],
+   "politicalControl": [
+    {
+     "polity": "Roman Empire",
+     "civilizationId": "roman-empire",
+     "range": {
+      "start": "29 BCE",
+      "end": "395"
+     },
+     "note": "Roman conquest of the region is dated to 29 BCE.",
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Eastern Roman (Byzantine) Empire",
+     "civilizationId": "byzantine-empire",
+     "range": {
+      "start": "395",
+      "end": "809"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "First Bulgarian Empire",
+     "civilizationId": "first-bulgarian-empire",
+     "range": {
+      "start": "809",
+      "end": "1018"
+     },
+     "note": "Taken by Khan Krum in 809.",
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Byzantine Empire",
+     "civilizationId": "byzantine-empire",
+     "range": {
+      "start": "1018",
+      "end": "c. 1194"
+     },
+     "note": null,
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Second Bulgarian Empire",
+     "civilizationId": "second-bulgarian-empire",
+     "range": {
+      "start": "c. 1194",
+      "end": "1382"
+     },
+     "note": null,
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Ottoman Empire",
+     "civilizationId": "ottoman-empire",
+     "range": {
+      "start": "1382",
+      "end": "1878"
+     },
+     "note": "Sources date the Ottoman capture to 1382 or 1385.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Bulgaria",
+     "civilizationId": null,
+     "range": {
+      "start": "1878",
+      "end": "present"
+     },
+     "note": "Capital since 1879.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Wikipedia (en): Sofia",
+     "url": "https://en.wikipedia.org/wiki/Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): History of Sofia",
+     "url": "https://en.wikipedia.org/wiki/History_of_Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Serdica",
+     "url": "https://en.wikipedia.org/wiki/Serdica",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "sofia-serdica",
+   "name": "Ancient Serdica",
+   "alternateNames": [
+    "Serdica",
+    "Ulpia Serdica",
+    "Serdika"
+   ],
+   "cityId": "sofia",
+   "category": "roman_empire",
+   "secondaryCategories": [
+    "archaeological_site",
+    "ancient_civilization"
+   ],
+   "coordinate": {
+    "latitude": 42.6975,
+    "longitude": 23.3215
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "1st century",
+    "end": "present"
+   },
+   "summary": "Serdica grew from a settlement of the Thracian Serdi tribe into a Roman city, named Ulpia Serdica under Trajan. In the late 3rd century it became capital of the province of Dacia Mediterranea. Streets, walls and buildings of the Roman and early Byzantine city are displayed around the Serdika metro station.",
+   "significance": "One of the most important cities of the late Roman Balkans; several emperors stayed here.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Roman city of Serdica",
+     "kind": "in_use",
+     "range": {
+      "start": "1st century",
+      "end": "447"
+     },
+     "summary": "A growing Roman provincial city.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Destroyed by the Huns",
+     "kind": "damage",
+     "range": {
+      "start": "447",
+      "end": "447"
+     },
+     "summary": "Sacked by the Huns under Attila.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Rebuilt under Justinian",
+     "kind": "rebuilding",
+     "range": {
+      "start": "6th century",
+      "end": "6th century"
+     },
+     "summary": "Reconstructed and refortified.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Archaeological complex on display",
+     "kind": "museum",
+     "range": {
+      "start": "2016",
+      "end": "present"
+     },
+     "summary": "Excavated remains opened to the public at the Serdika station.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Serdica",
+     "url": "https://en.wikipedia.org/wiki/Serdica",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): History of Sofia",
+     "url": "https://en.wikipedia.org/wiki/History_of_Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Serdica"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": [
+    "roman",
+    "thracian"
+   ]
+  },
+  {
+   "id": "sofia-rotunda",
+   "name": "Church of St George (Rotunda)",
+   "alternateNames": [
+    "St George Rotunda",
+    "Rotunda of St George"
+   ],
+   "cityId": "sofia",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "roman_empire",
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 42.6969,
+    "longitude": 23.3233
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "4th century",
+    "end": "present"
+   },
+   "summary": "A red-brick Roman rotunda built in the 4th century, regarded as the oldest building in Sofia. Layers of medieval frescoes survive inside; in the Ottoman period it was used as a mosque.",
+   "significance": "A rare intact late Roman building standing among the excavated streets of Serdica.",
+   "architecture": "Cylindrical domed brick rotunda on a square base.",
+   "phases": [
+    {
+     "title": "Roman rotunda built",
+     "kind": "construction",
+     "range": {
+      "start": "4th century",
+      "end": "4th century"
+     },
+     "summary": "Built as part of a Roman complex.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Medieval church with frescoes",
+     "kind": "in_use",
+     "range": {
+      "start": "10th century",
+      "end": "14th century"
+     },
+     "summary": "Several layers of wall paintings were added.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Ottoman mosque",
+     "kind": "conversion",
+     "range": {
+      "start": "16th century",
+      "end": "1878"
+     },
+     "summary": "Converted to a mosque; frescoes covered.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Church again, restored",
+     "kind": "restoration",
+     "range": {
+      "start": "20th century",
+      "end": "present"
+     },
+     "summary": "Frescoes uncovered and restored.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Church of St George, Sofia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_St_George,_Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Church of St George, Sofia"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "sofia-st-sofia",
+   "name": "Saint Sofia Church",
+   "alternateNames": [
+    "Hagia Sofia (Sofia)",
+    "Sveta Sofia"
+   ],
+   "cityId": "sofia",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 42.6966,
+    "longitude": 23.3311
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "4th century",
+    "end": "present"
+   },
+   "summary": "A brick basilica built in the 6th century on the site of earlier churches and a Roman necropolis. From the 14th century the city itself took its name from the church.",
+   "significance": "Gave Sofia its name. It served as a mosque under Ottoman rule and was later restored as a church.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Earlier churches and necropolis",
+     "kind": "in_use",
+     "range": {
+      "start": "4th century",
+      "end": "5th century"
+     },
+     "summary": "Earlier Christian buildings on the site.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Present basilica built",
+     "kind": "construction",
+     "range": {
+      "start": "6th century",
+      "end": "6th century"
+     },
+     "summary": "Built in the reign of Justinian.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Ottoman mosque",
+     "kind": "conversion",
+     "range": {
+      "start": "16th century",
+      "end": "19th century"
+     },
+     "summary": "Used as a mosque; earthquakes in the 19th century damaged it.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Restored as a church",
+     "kind": "restoration",
+     "range": {
+      "start": "20th century",
+      "end": "present"
+     },
+     "summary": "Restored and reconsecrated.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Saint Sofia Church, Sofia",
+     "url": "https://en.wikipedia.org/wiki/Saint_Sofia_Church,_Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Saint Sofia Church, Sofia"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "sofia-boyana",
+   "name": "Boyana Church",
+   "alternateNames": [],
+   "cityId": "sofia",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 42.6448,
+    "longitude": 23.2664
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "10th century",
+    "end": "present"
+   },
+   "summary": "A small medieval church in three building phases at the foot of Vitosha. Its second layer of murals, painted in 1259 for the sebastocrator Kaloyan, is among the most important collections of medieval Eastern European painting.",
+   "significance": "A UNESCO World Heritage Site since 1979.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Eastern church",
+     "kind": "construction",
+     "range": {
+      "start": "10th century",
+      "end": "10th century"
+     },
+     "summary": "The first, eastern part of the church.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Kaloyan's extension and murals",
+     "kind": "construction",
+     "range": {
+      "start": "1259",
+      "end": "1259"
+     },
+     "summary": "The middle church and its frescoes.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Western extension",
+     "kind": "construction",
+     "range": {
+      "start": "19th century",
+      "end": "19th century"
+     },
+     "summary": "A third building phase.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "World Heritage Site",
+     "kind": "museum",
+     "range": {
+      "start": "1979",
+      "end": "present"
+     },
+     "summary": "Inscribed on the UNESCO list.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Sebastocrator Kaloyan",
+     "role": "Patron of the 1259 church and murals",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "UNESCO World Heritage List: Boyana Church",
+     "url": "https://whc.unesco.org/en/list/42/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Boyana Church",
+     "url": "https://en.wikipedia.org/wiki/Boyana_Church",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Boyana Church"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
+  },
+  {
+   "id": "sofia-nevsky",
+   "name": "Alexander Nevsky Cathedral",
+   "alternateNames": [],
+   "cityId": "sofia",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 42.6959,
+    "longitude": 23.3328
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1882",
+    "end": "present"
+   },
+   "summary": "A Neo-Byzantine Orthodox cathedral designed by Alexander Pomerantsev. The foundation stone was laid in 1882 and the building was completed in 1912.",
+   "significance": "Built in memory of the Russian soldiers who died in the Russo-Turkish War of 1877–78, which led to Bulgaria's independence.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Foundation stone",
+     "kind": "founding",
+     "range": {
+      "start": "1882",
+      "end": "1882"
+     },
+     "summary": "Foundation stone laid.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Main construction",
+     "kind": "construction",
+     "range": {
+      "start": "1904",
+      "end": "1912"
+     },
+     "summary": "The cathedral was built.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Alexander Pomerantsev",
+     "role": "Architect",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Alexander Nevsky Cathedral, Sofia",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Nevsky_Cathedral,_Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Alexander Nevsky Cathedral, Sofia"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "sofia-amphitheatre",
+   "name": "Amphitheatre of Serdica",
+   "alternateNames": [],
+   "cityId": "sofia",
+   "category": "archaeological_site",
+   "secondaryCategories": [
+    "roman_empire"
+   ],
+   "coordinate": {
+    "latitude": 42.6974,
+    "longitude": 23.3289
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "c. 300",
+    "end": "5th century"
+   },
+   "summary": "Remains of a Roman amphitheatre, built around the turn of the 4th century, found in 2004 during hotel construction. Parts are preserved on display inside the building.",
+   "significance": "Evidence of Serdica's importance as an imperial residence city in late antiquity.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Amphitheatre in use",
+     "kind": "in_use",
+     "range": {
+      "start": "c. 300",
+      "end": "5th century"
+     },
+     "summary": "Venue for games and spectacles.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Rediscovered",
+     "kind": "excavation",
+     "range": {
+      "start": "2004",
+      "end": "present"
+     },
+     "summary": "Found during construction work.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Serdica",
+     "url": "https://en.wikipedia.org/wiki/Serdica",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Serdica"
+   },
+   "isLost": true,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "sofia-banya-bashi",
+   "name": "Banya Bashi Mosque",
+   "alternateNames": [],
+   "cityId": "sofia",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 42.6998,
+    "longitude": 23.3218
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1566",
+    "end": "present"
+   },
+   "summary": "An Ottoman mosque completed in 1566, commonly attributed to the architect Mimar Sinan. Its name refers to the mineral baths over which it was built.",
+   "significance": "The only Ottoman-era mosque in Sofia still used for worship.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "1566",
+      "end": "1566"
+     },
+     "summary": "Completed in the Ottoman period.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Mimar Sinan",
+     "role": "Attributed architect",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Banya Bashi Mosque",
+     "url": "https://en.wikipedia.org/wiki/Banya_Bashi_Mosque",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Banya Bashi Mosque"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": [
+    "ottoman"
+   ]
+  },
+  {
+   "id": "sofia-st-nedelya",
+   "name": "St Nedelya Church",
+   "alternateNames": [],
+   "cityId": "sofia",
+   "category": "religious_monument",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 42.6964,
+    "longitude": 23.3212
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "10th century",
+    "end": "present"
+   },
+   "summary": "An Orthodox church on a site used for worship since the Middle Ages. The present building was largely rebuilt after a bomb attack in 1925 that killed well over a hundred people.",
+   "significance": "Site of the deadliest terrorist attack in Bulgarian history.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Medieval church",
+     "kind": "in_use",
+     "range": {
+      "start": "10th century",
+      "end": "19th century"
+     },
+     "summary": "Earlier churches on the site.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "1925 bombing",
+     "kind": "damage",
+     "range": {
+      "start": "1925",
+      "end": "1925"
+     },
+     "summary": "Badly damaged in the attack.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Rebuilt",
+     "kind": "rebuilding",
+     "range": {
+      "start": "1927",
+      "end": "1933"
+     },
+     "summary": "Reconstructed in its present form.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): St Nedelya Church",
+     "url": "https://en.wikipedia.org/wiki/St_Nedelya_Church",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): St Nedelya Church assault",
+     "url": "https://en.wikipedia.org/wiki/St_Nedelya_Church_assault",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "St Nedelya Church"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "sofia-st-petka",
+   "name": "Church of St Petka of the Saddlers",
+   "alternateNames": [],
+   "cityId": "sofia",
+   "category": "religious_monument",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 42.6976,
+    "longitude": 23.3223
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "16th century",
+    "end": "present"
+   },
+   "summary": "A small, partly sunken church in the middle of the Serdika underpass, dated by most accounts to the Ottoman period. It stands on the remains of a Roman building.",
+   "significance": "Illustrates how Christian churches were built modestly and low under Ottoman rule.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Church built",
+     "kind": "construction",
+     "range": {
+      "start": "16th century",
+      "end": "16th century"
+     },
+     "summary": "Construction date is debated.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Church of St Petka of the Saddlers",
+     "url": "https://en.wikipedia.org/wiki/Church_of_St_Petka_of_the_Saddlers",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Church of St Petka of the Saddlers"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": [
+    "ottoman"
+   ]
+  },
+  {
+   "id": "sofia-synagogue",
+   "name": "Sofia Synagogue",
+   "alternateNames": [],
+   "cityId": "sofia",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 42.6995,
+    "longitude": 23.3205
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1909",
+    "end": "present"
+   },
+   "summary": "A Moorish Revival synagogue designed by Friedrich Grünanger and opened in 1909.",
+   "significance": "One of the largest Sephardic synagogues in Europe; a monument to Sofia's Jewish community.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Opened",
+     "kind": "construction",
+     "range": {
+      "start": "1909",
+      "end": "1909"
+     },
+     "summary": "Inaugurated in 1909.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Friedrich Grünanger",
+     "role": "Architect",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Sofia Synagogue",
+     "url": "https://en.wikipedia.org/wiki/Sofia_Synagogue",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Sofia Synagogue"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "sofia-national-theatre",
+   "name": "Ivan Vazov National Theatre",
+   "alternateNames": [],
+   "cityId": "sofia",
+   "category": "historical_building",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 42.694,
+    "longitude": 23.3263
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1906",
+    "end": "present"
+   },
+   "summary": "A Neoclassical theatre designed by the Viennese architects Fellner & Helmer, opened in 1907.",
+   "significance": "Bulgaria's national theatre, a symbol of the young state's cultural ambitions.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built and opened",
+     "kind": "construction",
+     "range": {
+      "start": "1906",
+      "end": "1907"
+     },
+     "summary": "Opened in January 1907.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Fire and reconstruction",
+     "kind": "rebuilding",
+     "range": {
+      "start": "1923",
+      "end": "1929"
+     },
+     "summary": "Damaged by fire and rebuilt.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [
+    {
+     "name": "Ferdinand Fellner and Hermann Helmer",
+     "role": "Architects",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Ivan Vazov National Theatre",
+     "url": "https://en.wikipedia.org/wiki/Ivan_Vazov_National_Theatre",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Ivan Vazov National Theatre"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "sofia-russian-church",
+   "name": "Russian Church (St Nicholas)",
+   "alternateNames": [],
+   "cityId": "sofia",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 42.6953,
+    "longitude": 23.3283
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1907",
+    "end": "present"
+   },
+   "summary": "A Russian Orthodox church in the Moscow style, built from 1907 to 1914 for the Russian embassy community.",
+   "significance": "A distinctive landmark with gilded domes on Tsar Osvoboditel Boulevard.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "1907",
+      "end": "1914"
+     },
+     "summary": "Constructed as the church of the Russian embassy.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Russian Church, Sofia",
+     "url": "https://en.wikipedia.org/wiki/Russian_Church,_Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Russian Church, Sofia"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-sofia-29bce",
+   "title": "Romans conquer Serdica",
+   "summary": "Roman forces under Marcus Licinius Crassus take the region of the Serdi.",
+   "date": {
+    "start": "29 BCE",
+    "end": "29 BCE"
+   },
+   "cityId": "sofia",
+   "placeId": "sofia-serdica",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "military",
+   "evidence": "documented_fact",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Serdica",
+     "url": "https://en.wikipedia.org/wiki/Serdica",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-sofia-311",
+   "title": "Edict of Serdica",
+   "summary": "Emperor Galerius issues an edict at Serdica ending the persecution of Christians in the eastern empire.",
+   "date": {
+    "start": "311",
+    "end": "311"
+   },
+   "cityId": "sofia",
+   "placeId": "sofia-serdica",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "religious",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Edict of Serdica",
+     "url": "https://en.wikipedia.org/wiki/Edict_of_Serdica",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-sofia-343",
+   "title": "Council of Serdica",
+   "summary": "Bishops meet at Serdica in an attempt to resolve the Arian controversy.",
+   "date": {
+    "start": "343",
+    "end": "343"
+   },
+   "cityId": "sofia",
+   "placeId": "sofia-serdica",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "religious",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Council of Serdica",
+     "url": "https://en.wikipedia.org/wiki/Council_of_Serdica",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-sofia-447",
+   "title": "Huns sack Serdica",
+   "summary": "Attila's Huns destroy the city.",
+   "date": {
+    "start": "447",
+    "end": "447"
+   },
+   "cityId": "sofia",
+   "placeId": "sofia-serdica",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "military",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Serdica",
+     "url": "https://en.wikipedia.org/wiki/Serdica",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): History of Sofia",
+     "url": "https://en.wikipedia.org/wiki/History_of_Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-sofia-809",
+   "title": "Khan Krum captures Serdica",
+   "summary": "The First Bulgarian Empire takes the city from Byzantium.",
+   "date": {
+    "start": "809",
+    "end": "809"
+   },
+   "cityId": "sofia",
+   "placeId": "sofia-serdica",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "military",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Krum",
+     "url": "https://en.wikipedia.org/wiki/Krum",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-sofia-1382",
+   "title": "Ottoman conquest of Sofia",
+   "summary": "Ottoman forces take the city; sources give 1382 or 1385.",
+   "date": {
+    "start": "1382",
+    "end": "1382"
+   },
+   "cityId": "sofia",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 42.6977,
+    "longitude": 23.3219
+   },
+   "locationPrecision": "area",
+   "category": "military",
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): History of Sofia",
+     "url": "https://en.wikipedia.org/wiki/History_of_Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-sofia-1879",
+   "title": "Sofia becomes the capital of Bulgaria",
+   "summary": "The Constituent Assembly chooses Sofia as the capital of the new Bulgarian state.",
+   "date": {
+    "start": "1879",
+    "end": "1879"
+   },
+   "cityId": "sofia",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 42.6977,
+    "longitude": 23.3219
+   },
+   "locationPrecision": "area",
+   "category": "political",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Sofia",
+     "url": "https://en.wikipedia.org/wiki/Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): History of Sofia",
+     "url": "https://en.wikipedia.org/wiki/History_of_Sofia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-sofia-1925",
+   "title": "St Nedelya Church assault",
+   "summary": "A bomb attack during a funeral service destroys the church's roof and kills well over a hundred people.",
+   "date": {
+    "start": "1925",
+    "end": "1925"
+   },
+   "cityId": "sofia",
+   "placeId": "sofia-st-nedelya",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "political",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): St Nedelya Church assault",
+     "url": "https://en.wikipedia.org/wiki/St_Nedelya_Church_assault",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  }
+ ],
+ "periods": [],
+ "civilizations": [],
+ "collections": []
+}

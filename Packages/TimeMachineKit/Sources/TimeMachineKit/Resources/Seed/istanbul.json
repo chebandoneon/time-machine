@@ -1,0 +1,1598 @@
+{
+ "metadata": {
+  "datasetVersion": "2026.12-seed.1",
+  "provenance": "curated_seed",
+  "description": "Hand-curated demonstration dataset. Every record cites public sources; coordinates and source links are pending machine verification (tools/verify_seed.py).",
+  "curationNotes": [
+   "Coordinates are hand-entered approximations (about ±150 m for buildings) and are shown with an uncertainty indicator.",
+   "Traditional and legendary dates are labelled as historical interpretation.",
+   "No territorial borders are included; political control is given as dated text spans."
+  ]
+ },
+ "cities": [
+  {
+   "id": "istanbul",
+   "name": "Istanbul",
+   "country": "Türkiye",
+   "coordinate": {
+    "latitude": 41.0082,
+    "longitude": 28.9784
+   },
+   "viewSpanMeters": 5000,
+   "summary": "Founded as the Greek colony of Byzantion on the Bosphorus, the city was refounded by Constantine as Constantinople in 330 and was capital of the Eastern Roman (Byzantine) Empire for over a thousand years. After 1453 it was the Ottoman capital until 1922. Its historic areas are a UNESCO World Heritage Site.",
+   "historicalNames": [
+    {
+     "name": "Byzantion",
+     "range": {
+      "start": "c. 657 BCE",
+      "end": "330"
+     }
+    },
+    {
+     "name": "Constantinople",
+     "range": {
+      "start": "330",
+      "end": "1453"
+     }
+    },
+    {
+     "name": "Kostantiniyye / Istanbul",
+     "range": {
+      "start": "1453",
+      "end": "1930"
+     }
+    },
+    {
+     "name": "Istanbul",
+     "range": {
+      "start": "1930",
+      "end": "present"
+     }
+    }
+   ],
+   "politicalControl": [
+    {
+     "polity": "Greek city-state of Byzantion",
+     "civilizationId": null,
+     "range": {
+      "start": "c. 657 BCE",
+      "end": "2nd century BCE"
+     },
+     "note": "Founding date is traditional.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Roman Empire",
+     "civilizationId": "roman-empire",
+     "range": {
+      "start": "2nd century BCE",
+      "end": "395"
+     },
+     "note": "Incorporation into the Roman world was gradual.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "polity": "Eastern Roman (Byzantine) Empire",
+     "civilizationId": "byzantine-empire",
+     "range": {
+      "start": "395",
+      "end": "1204"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Latin Empire",
+     "civilizationId": "latin-empire",
+     "range": {
+      "start": "1204",
+      "end": "1261"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Byzantine Empire (restored)",
+     "civilizationId": "byzantine-empire",
+     "range": {
+      "start": "1261",
+      "end": "1453"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Ottoman Empire",
+     "civilizationId": "ottoman-empire",
+     "range": {
+      "start": "1453",
+      "end": "1922"
+     },
+     "note": null,
+     "evidence": "documented_fact"
+    },
+    {
+     "polity": "Republic of Türkiye",
+     "civilizationId": null,
+     "range": {
+      "start": "1923",
+      "end": "present"
+     },
+     "note": "Ankara became the capital in 1923.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Wikipedia (en): Istanbul",
+     "url": "https://en.wikipedia.org/wiki/Istanbul",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): History of Istanbul",
+     "url": "https://en.wikipedia.org/wiki/History_of_Istanbul",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Areas of Istanbul",
+     "url": "https://whc.unesco.org/en/list/356/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "istanbul-hagia-sophia",
+   "name": "Hagia Sophia",
+   "alternateNames": [
+    "Ayasofya",
+    "Aya Sofya",
+    "Church of the Holy Wisdom"
+   ],
+   "cityId": "istanbul",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.0086,
+    "longitude": 28.9802
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "532",
+    "end": "present"
+   },
+   "summary": "The great church built for Justinian between 532 and 537 by Anthemius of Tralles and Isidore of Miletus. After 1453 it became a mosque, from 1935 a museum, and in 2020 again a mosque.",
+   "significance": "For nearly a thousand years the largest cathedral in the world, and a model for Ottoman mosque architecture.",
+   "architecture": "Domed basilica with a central dome on pendentives; minarets added in the Ottoman period.",
+   "phases": [
+    {
+     "title": "Justinian's church built",
+     "kind": "construction",
+     "range": {
+      "start": "532",
+      "end": "537"
+     },
+     "summary": "Built after the Nika riots destroyed the previous church.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Dome collapse and rebuilding",
+     "kind": "rebuilding",
+     "range": {
+      "start": "558",
+      "end": "562"
+     },
+     "summary": "The first dome fell after earthquakes and was rebuilt higher.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Latin cathedral",
+     "kind": "conversion",
+     "range": {
+      "start": "1204",
+      "end": "1261"
+     },
+     "summary": "Roman Catholic cathedral under the Latin Empire.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Mosque",
+     "kind": "conversion",
+     "range": {
+      "start": "1453",
+      "end": "1934"
+     },
+     "summary": "Converted after the Ottoman conquest.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Museum",
+     "kind": "museum",
+     "range": {
+      "start": "1935",
+      "end": "2020"
+     },
+     "summary": "Opened as a museum.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Mosque again",
+     "kind": "conversion",
+     "range": {
+      "start": "2020",
+      "end": "present"
+     },
+     "summary": "Reconverted to a mosque.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Justinian I",
+     "role": "Emperor who commissioned it",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Anthemius of Tralles",
+     "role": "Architect",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Isidore of Miletus",
+     "role": "Architect",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Mehmed II",
+     "role": "Sultan who converted it to a mosque",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Hagia Sophia",
+     "url": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Areas of Istanbul",
+     "url": "https://whc.unesco.org/en/list/356/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Hagia Sophia"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-hippodrome",
+   "name": "Hippodrome of Constantinople",
+   "alternateNames": [
+    "At Meydanı",
+    "Sultanahmet Square"
+   ],
+   "cityId": "istanbul",
+   "category": "historical_building",
+   "secondaryCategories": [
+    "roman_empire",
+    "archaeological_site"
+   ],
+   "coordinate": {
+    "latitude": 41.0058,
+    "longitude": 28.9752
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "c. 203",
+    "end": "present"
+   },
+   "summary": "A chariot-racing arena begun under Septimius Severus and enlarged by Constantine. Its outline survives as Sultanahmet Square, where the Egyptian obelisk erected in 390 and the Serpent Column still stand.",
+   "significance": "The social and political arena of Constantinople, scene of the Nika riots of 532.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Begun under Severus",
+     "kind": "construction",
+     "range": {
+      "start": "c. 203",
+      "end": "c. 203"
+     },
+     "summary": "First construction.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Enlarged by Constantine",
+     "kind": "rebuilding",
+     "range": {
+      "start": "c. 324",
+      "end": "330"
+     },
+     "summary": "Part of Constantine's new capital.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Racing and public life",
+     "kind": "in_use",
+     "range": {
+      "start": "330",
+      "end": "1204"
+     },
+     "summary": "Centre of public life; the chariot factions met here.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Public square",
+     "kind": "in_use",
+     "range": {
+      "start": "1453",
+      "end": "present"
+     },
+     "summary": "Known in Ottoman times as At Meydanı.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Hippodrome of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Hippodrome_of_Constantinople",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Hippodrome of Constantinople"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-great-palace",
+   "name": "Great Palace of Constantinople",
+   "alternateNames": [],
+   "cityId": "istanbul",
+   "category": "lost_city",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.005,
+    "longitude": 28.9775
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "330",
+    "end": "13th century"
+   },
+   "summary": "The vast palace complex of the Byzantine emperors, stretching from the Hippodrome towards the sea. Emperors moved to the Blachernae palace in later centuries and the Great Palace fell into ruin.",
+   "significance": "Seat of Byzantine imperial power for centuries; only fragments, including a famous floor mosaic, survive.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Imperial residence",
+     "kind": "in_use",
+     "range": {
+      "start": "330",
+      "end": "12th century"
+     },
+     "summary": "Main residence of the emperors.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Decline",
+     "kind": "ruin",
+     "range": {
+      "start": "13th century",
+      "end": "present"
+     },
+     "summary": "Abandoned and built over.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Great Palace of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Great_Palace_of_Constantinople",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Great Palace of Constantinople"
+   },
+   "isLost": true,
+   "provenance": "curated_seed",
+   "tags": [
+    "lost building"
+   ]
+  },
+  {
+   "id": "istanbul-column-constantine",
+   "name": "Column of Constantine",
+   "alternateNames": [
+    "Çemberlitaş",
+    "Burnt Column"
+   ],
+   "cityId": "istanbul",
+   "category": "roman_empire",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 41.0086,
+    "longitude": 28.9714
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "330",
+    "end": "present"
+   },
+   "summary": "A porphyry column erected for the dedication of Constantinople in 330, at the centre of Constantine's forum. Fire damage gave it its Turkish name, Çemberlitaş.",
+   "significance": "One of the few surviving monuments from Constantine's founding of the city.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Erected",
+     "kind": "construction",
+     "range": {
+      "start": "330",
+      "end": "330"
+     },
+     "summary": "Raised for the city's dedication.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Constantine the Great",
+     "role": "Emperor",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Column of Constantine",
+     "url": "https://en.wikipedia.org/wiki/Column_of_Constantine",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Column of Constantine"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-hagia-irene",
+   "name": "Hagia Irene",
+   "alternateNames": [
+    "Aya İrini"
+   ],
+   "cityId": "istanbul",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.0095,
+    "longitude": 28.9811
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "4th century",
+    "end": "present"
+   },
+   "summary": "One of the first churches of Constantinople, rebuilt under Justinian after 532 and again after an earthquake in 740. It hosted the First Council of Constantinople in 381 and was never converted into a mosque.",
+   "significance": "A rare Byzantine church that kept its original atrium.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Early church",
+     "kind": "construction",
+     "range": {
+      "start": "4th century",
+      "end": "532"
+     },
+     "summary": "One of the city's first churches.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Rebuilt under Justinian",
+     "kind": "rebuilding",
+     "range": {
+      "start": "532",
+      "end": "548"
+     },
+     "summary": "Rebuilt after the Nika riots.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Ottoman arsenal",
+     "kind": "conversion",
+     "range": {
+      "start": "15th century",
+      "end": "19th century"
+     },
+     "summary": "Used as an arsenal.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Museum and concert hall",
+     "kind": "museum",
+     "range": {
+      "start": "20th century",
+      "end": "present"
+     },
+     "summary": "Used as a museum and concert venue.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Hagia Irene",
+     "url": "https://en.wikipedia.org/wiki/Hagia_Irene",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Hagia Irene"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-theodosian-walls",
+   "name": "Theodosian Walls",
+   "alternateNames": [
+    "Walls of Constantinople",
+    "Land Walls"
+   ],
+   "cityId": "istanbul",
+   "category": "fortification",
+   "secondaryCategories": [
+    "roman_empire"
+   ],
+   "coordinate": {
+    "latitude": 41.0155,
+    "longitude": 28.9238
+   },
+   "locationPrecision": "representative",
+   "existence": {
+    "start": "405",
+    "end": "present"
+   },
+   "summary": "The land walls built under Theodosius II between 405 and 413 and strengthened after an earthquake in 447. They defended the city for a thousand years until the Ottoman siege of 1453. The marker is a representative point along the walls.",
+   "significance": "Among the most famous fortifications of the ancient and medieval world.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "405",
+      "end": "413"
+     },
+     "summary": "Built under Theodosius II.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Rebuilt after earthquake",
+     "kind": "rebuilding",
+     "range": {
+      "start": "447",
+      "end": "447"
+     },
+     "summary": "Repaired and strengthened.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Breached in 1453",
+     "kind": "damage",
+     "range": {
+      "start": "1453",
+      "end": "1453"
+     },
+     "summary": "The Ottoman army broke through.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Theodosius II",
+     "role": "Emperor",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Walls of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Walls_of_Constantinople",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Areas of Istanbul",
+     "url": "https://whc.unesco.org/en/list/356/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Walls of Constantinople"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": [
+    "walls"
+   ]
+  },
+  {
+   "id": "istanbul-valens-aqueduct",
+   "name": "Valens Aqueduct",
+   "alternateNames": [
+    "Bozdoğan Kemeri"
+   ],
+   "cityId": "istanbul",
+   "category": "infrastructure",
+   "secondaryCategories": [
+    "roman_empire"
+   ],
+   "coordinate": {
+    "latitude": 41.0154,
+    "longitude": 28.9553
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "368",
+    "end": "present"
+   },
+   "summary": "A Roman aqueduct completed in 368 under Emperor Valens, carrying water across the valley between two of the city's hills. It remained in use into the Ottoman period.",
+   "significance": "A key part of the water-supply system of Constantinople.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Completed",
+     "kind": "construction",
+     "range": {
+      "start": "368",
+      "end": "368"
+     },
+     "summary": "Completed under Valens.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "In use through Ottoman times",
+     "kind": "in_use",
+     "range": {
+      "start": "368",
+      "end": "19th century"
+     },
+     "summary": "Repaired by several rulers.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Valens Aqueduct",
+     "url": "https://en.wikipedia.org/wiki/Valens_Aqueduct",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Valens Aqueduct"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-basilica-cistern",
+   "name": "Basilica Cistern",
+   "alternateNames": [
+    "Yerebatan Sarnıcı"
+   ],
+   "cityId": "istanbul",
+   "category": "infrastructure",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.0084,
+    "longitude": 28.9779
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "532",
+    "end": "present"
+   },
+   "summary": "A vast underground reservoir built under Justinian in the 6th century, its roof carried by 336 columns.",
+   "significance": "The largest of hundreds of ancient cisterns beneath the city.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "532",
+      "end": "c. 542"
+     },
+     "summary": "Built under Justinian.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Restoration and museum",
+     "kind": "museum",
+     "range": {
+      "start": "20th century",
+      "end": "present"
+     },
+     "summary": "Opened to visitors.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Basilica Cistern",
+     "url": "https://en.wikipedia.org/wiki/Basilica_Cistern",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Basilica Cistern"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-chora",
+   "name": "Chora Church",
+   "alternateNames": [
+    "Kariye Mosque",
+    "Kariye Camii"
+   ],
+   "cityId": "istanbul",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.0312,
+    "longitude": 28.9393
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "c. 1315",
+    "end": "present"
+   },
+   "summary": "A Byzantine church whose mosaics and frescoes, made for the statesman Theodore Metochites around 1315–1321, are among the finest of late Byzantine art. It became a mosque in the early 16th century, a museum in the 20th century, and again a mosque in 2020.",
+   "significance": "A key monument of the Palaiologan Renaissance.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Mosaics and frescoes",
+     "kind": "rebuilding",
+     "range": {
+      "start": "c. 1315",
+      "end": "1321"
+     },
+     "summary": "Decoration commissioned by Theodore Metochites.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Mosque",
+     "kind": "conversion",
+     "range": {
+      "start": "16th century",
+      "end": "1945"
+     },
+     "summary": "Converted to a mosque.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Museum",
+     "kind": "museum",
+     "range": {
+      "start": "1945",
+      "end": "2020"
+     },
+     "summary": "Museum.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Mosque again",
+     "kind": "conversion",
+     "range": {
+      "start": "2020",
+      "end": "present"
+     },
+     "summary": "Reconverted.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Theodore Metochites",
+     "role": "Patron of the decoration",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Chora Church",
+     "url": "https://en.wikipedia.org/wiki/Chora_Church",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Chora Church"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-galata-tower",
+   "name": "Galata Tower",
+   "alternateNames": [
+    "Christea Turris",
+    "Galata Kulesi"
+   ],
+   "cityId": "istanbul",
+   "category": "fortification",
+   "secondaryCategories": [
+    "historical_building",
+    "medieval_settlement"
+   ],
+   "coordinate": {
+    "latitude": 41.0256,
+    "longitude": 28.9741
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1348",
+    "end": "present"
+   },
+   "summary": "A stone tower built by the Genoese colony of Galata in 1348 as part of its fortifications.",
+   "significance": "Marks the medieval Genoese trading colony across the Golden Horn from Constantinople.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built by the Genoese",
+     "kind": "construction",
+     "range": {
+      "start": "1348",
+      "end": "1348"
+     },
+     "summary": "Part of the Galata walls.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Galata Tower",
+     "url": "https://en.wikipedia.org/wiki/Galata_Tower",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Galata Tower"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-grand-bazaar",
+   "name": "Grand Bazaar",
+   "alternateNames": [
+    "Kapalıçarşı"
+   ],
+   "cityId": "istanbul",
+   "category": "historical_building",
+   "secondaryCategories": [
+    "infrastructure"
+   ],
+   "coordinate": {
+    "latitude": 41.0107,
+    "longitude": 28.9681
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "1455",
+    "end": "present"
+   },
+   "summary": "One of the largest and oldest covered markets in the world. Its core was built on the orders of Mehmed II soon after the Ottoman conquest.",
+   "significance": "A centre of trade linking the Ottoman capital to markets across Europe and Asia.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Core built",
+     "kind": "construction",
+     "range": {
+      "start": "1455",
+      "end": "1461"
+     },
+     "summary": "The first covered market hall.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Expansion",
+     "kind": "rebuilding",
+     "range": {
+      "start": "16th century",
+      "end": "present"
+     },
+     "summary": "Grew into a covered district.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [
+    {
+     "name": "Mehmed II",
+     "role": "Sultan",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Grand Bazaar, Istanbul",
+     "url": "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Grand Bazaar, Istanbul"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-topkapi",
+   "name": "Topkapı Palace",
+   "alternateNames": [
+    "Topkapi Palace",
+    "Topkapı Sarayı"
+   ],
+   "cityId": "istanbul",
+   "category": "historical_building",
+   "secondaryCategories": [
+    "fortification"
+   ],
+   "coordinate": {
+    "latitude": 41.0115,
+    "longitude": 28.9834
+   },
+   "locationPrecision": "area",
+   "existence": {
+    "start": "1459",
+    "end": "present"
+   },
+   "summary": "The main residence and administrative centre of the Ottoman sultans for about four centuries, built on the orders of Mehmed II from 1459. It became a museum in 1924.",
+   "significance": "The centre of Ottoman government until the court moved to Dolmabahçe Palace in the 1850s.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "1459",
+      "end": "c. 1465"
+     },
+     "summary": "Construction ordered by Mehmed II.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Imperial residence",
+     "kind": "in_use",
+     "range": {
+      "start": "c. 1465",
+      "end": "1856"
+     },
+     "summary": "Residence of the sultans.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Museum",
+     "kind": "museum",
+     "range": {
+      "start": "1924",
+      "end": "present"
+     },
+     "summary": "Opened as a museum.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Mehmed II",
+     "role": "Sultan who built it",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Topkapı Palace",
+     "url": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Areas of Istanbul",
+     "url": "https://whc.unesco.org/en/list/356/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Topkapı Palace"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-suleymaniye",
+   "name": "Süleymaniye Mosque",
+   "alternateNames": [
+    "Suleymaniye Mosque"
+   ],
+   "cityId": "istanbul",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.0162,
+    "longitude": 28.9639
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1550",
+    "end": "present"
+   },
+   "summary": "An imperial mosque complex built from 1550 to 1557 by the architect Mimar Sinan for Sultan Suleiman the Magnificent.",
+   "significance": "A masterpiece of classical Ottoman architecture; Suleiman and Sinan are both buried in its grounds.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "1550",
+      "end": "1557"
+     },
+     "summary": "Built by Mimar Sinan.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Mimar Sinan",
+     "role": "Architect",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Suleiman the Magnificent",
+     "role": "Sultan",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Süleymaniye Mosque",
+     "url": "https://en.wikipedia.org/wiki/S%C3%BCleymaniye_Mosque",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "UNESCO World Heritage List: Historic Areas of Istanbul",
+     "url": "https://whc.unesco.org/en/list/356/",
+     "type": "heritageRegister",
+     "licence": "© UNESCO — cited by link, text not reproduced",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Süleymaniye Mosque"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-blue-mosque",
+   "name": "Sultan Ahmed Mosque (Blue Mosque)",
+   "alternateNames": [
+    "Blue Mosque",
+    "Sultanahmet Camii"
+   ],
+   "cityId": "istanbul",
+   "category": "religious_monument",
+   "secondaryCategories": [
+    "historical_building"
+   ],
+   "coordinate": {
+    "latitude": 41.0054,
+    "longitude": 28.9768
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1609",
+    "end": "present"
+   },
+   "summary": "An imperial mosque built from 1609 to 1616 for Sultan Ahmed I, facing Hagia Sophia across the former Hippodrome.",
+   "significance": "Known as the Blue Mosque for the blue tiles of its interior.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "1609",
+      "end": "1616"
+     },
+     "summary": "Built by Sedefkâr Mehmed Ağa.",
+     "evidence": "documented_fact"
+    }
+   ],
+   "people": [
+    {
+     "name": "Ahmed I",
+     "role": "Sultan",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Sedefkâr Mehmed Ağa",
+     "role": "Architect",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Sultan Ahmed Mosque",
+     "url": "https://en.wikipedia.org/wiki/Sultan_Ahmed_Mosque",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Sultan Ahmed Mosque"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  },
+  {
+   "id": "istanbul-dolmabahce",
+   "name": "Dolmabahçe Palace",
+   "alternateNames": [
+    "Dolmabahce Palace"
+   ],
+   "cityId": "istanbul",
+   "category": "historical_building",
+   "secondaryCategories": [],
+   "coordinate": {
+    "latitude": 41.0392,
+    "longitude": 29.0004
+   },
+   "locationPrecision": "approximate",
+   "existence": {
+    "start": "1843",
+    "end": "present"
+   },
+   "summary": "A European-style palace on the Bosphorus, built from 1843 to 1856, which replaced Topkapı as the sultans' main residence. Mustafa Kemal Atatürk died here in 1938.",
+   "significance": "Symbol of the late Ottoman Empire's westernising reforms.",
+   "architecture": null,
+   "phases": [
+    {
+     "title": "Built",
+     "kind": "construction",
+     "range": {
+      "start": "1843",
+      "end": "1856"
+     },
+     "summary": "Construction under Sultan Abdulmejid I.",
+     "evidence": "documented_fact"
+    },
+    {
+     "title": "Main imperial residence",
+     "kind": "in_use",
+     "range": {
+      "start": "1856",
+      "end": "1922"
+     },
+     "summary": "Residence of the sultans.",
+     "evidence": "historical_interpretation"
+    },
+    {
+     "title": "Museum",
+     "kind": "museum",
+     "range": {
+      "start": "20th century",
+      "end": "present"
+     },
+     "summary": "Opened to the public.",
+     "evidence": "historical_interpretation"
+    }
+   ],
+   "people": [
+    {
+     "name": "Abdulmejid I",
+     "role": "Sultan",
+     "evidence": "documented_fact"
+    },
+    {
+     "name": "Mustafa Kemal Atatürk",
+     "role": "Died here in 1938",
+     "evidence": "documented_fact"
+    }
+   ],
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Dolmabahçe Palace",
+     "url": "https://en.wikipedia.org/wiki/Dolmabah%C3%A7e_Palace",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "wikipedia": {
+    "language": "en",
+    "title": "Dolmabahçe Palace"
+   },
+   "isLost": false,
+   "provenance": "curated_seed",
+   "tags": []
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-istanbul-657bce",
+   "title": "Traditional founding of Byzantion",
+   "summary": "Greek colonists from Megara found Byzantion on the Bosphorus; the date comes from later tradition.",
+   "date": {
+    "start": "c. 657 BCE",
+    "end": "c. 657 BCE"
+   },
+   "cityId": "istanbul",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 41.0115,
+    "longitude": 28.9834
+   },
+   "locationPrecision": "area",
+   "category": "founding",
+   "evidence": "historical_interpretation",
+   "confidence": "low",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Byzantium",
+     "url": "https://en.wikipedia.org/wiki/Byzantium",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-istanbul-330",
+   "title": "Dedication of Constantinople",
+   "summary": "Constantine dedicates his new capital on 11 May 330.",
+   "date": {
+    "start": "330",
+    "end": "330"
+   },
+   "cityId": "istanbul",
+   "placeId": "istanbul-column-constantine",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "founding",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Constantinople",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Column of Constantine",
+     "url": "https://en.wikipedia.org/wiki/Column_of_Constantine",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-istanbul-381",
+   "title": "First Council of Constantinople",
+   "summary": "The second ecumenical council meets, traditionally in Hagia Irene.",
+   "date": {
+    "start": "381",
+    "end": "381"
+   },
+   "cityId": "istanbul",
+   "placeId": "istanbul-hagia-irene",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "religious",
+   "evidence": "historical_interpretation",
+   "confidence": "medium",
+   "sources": [
+    {
+     "name": "Wikipedia (en): First Council of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/First_Council_of_Constantinople",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    },
+    {
+     "name": "Wikipedia (en): Hagia Irene",
+     "url": "https://en.wikipedia.org/wiki/Hagia_Irene",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-istanbul-532",
+   "title": "Nika riots",
+   "summary": "Rioting that began in the Hippodrome nearly overthrows Justinian and burns much of the city, including the earlier Hagia Sophia.",
+   "date": {
+    "start": "532",
+    "end": "532"
+   },
+   "cityId": "istanbul",
+   "placeId": "istanbul-hippodrome",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "political",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Nika riots",
+     "url": "https://en.wikipedia.org/wiki/Nika_riots",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-istanbul-537",
+   "title": "Hagia Sophia dedicated",
+   "summary": "Justinian dedicates the new church on 27 December 537.",
+   "date": {
+    "start": "537",
+    "end": "537"
+   },
+   "cityId": "istanbul",
+   "placeId": "istanbul-hagia-sophia",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "religious",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Hagia Sophia",
+     "url": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-istanbul-1204",
+   "title": "Sack of Constantinople",
+   "summary": "Armies of the Fourth Crusade capture and sack the city, founding the Latin Empire.",
+   "date": {
+    "start": "1204",
+    "end": "1204"
+   },
+   "cityId": "istanbul",
+   "placeId": null,
+   "coordinate": {
+    "latitude": 41.0082,
+    "longitude": 28.9784
+   },
+   "locationPrecision": "area",
+   "category": "military",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Sack of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Sack_of_Constantinople",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-istanbul-1453",
+   "title": "Fall of Constantinople",
+   "summary": "On 29 May 1453 the Ottoman army of Mehmed II takes the city, ending the Byzantine Empire.",
+   "date": {
+    "start": "1453",
+    "end": "1453"
+   },
+   "cityId": "istanbul",
+   "placeId": "istanbul-theodosian-walls",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "military",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Fall of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  },
+  {
+   "id": "ev-istanbul-1935",
+   "title": "Hagia Sophia opens as a museum",
+   "summary": "The Turkish Republic turns Hagia Sophia into a museum.",
+   "date": {
+    "start": "1935",
+    "end": "1935"
+   },
+   "cityId": "istanbul",
+   "placeId": "istanbul-hagia-sophia",
+   "coordinate": null,
+   "locationPrecision": "area",
+   "category": "cultural",
+   "evidence": "documented_fact",
+   "confidence": "high",
+   "sources": [
+    {
+     "name": "Wikipedia (en): Hagia Sophia",
+     "url": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+     "type": "encyclopedia",
+     "licence": "CC BY-SA 4.0",
+     "attribution": "Wikipedia contributors",
+     "verification": "unverified"
+    }
+   ],
+   "provenance": "curated_seed"
+  }
+ ],
+ "periods": [],
+ "civilizations": [],
+ "collections": []
+}
