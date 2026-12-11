@@ -1,18 +1,34 @@
-# Runs Time Machine's tests on Windows using Docker Desktop (no Swift or Postgres install needed).
+# Runs Time Machine's tests on Windows.
 # Usage, from the repository folder in PowerShell:
 #   powershell -ExecutionPolicy Bypass -File tools\test-windows.ps1
-# The iPhone app itself cannot run on Windows; see README "Testing from Windows".
+# Needs Node.js 22+ (https://nodejs.org). The database step also needs Docker Desktop; it is skipped
+# when Docker is not running.
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 
+node --version *> $null
+if ($LASTEXITCODE -ne 0) { Write-Error "Node.js is not installed. Install the LTS version from https://nodejs.org and try again." }
+
+Write-Host "`n== 1/3 Web app: unit tests (dates, time slider, filters, evidence labels, search, AI grounding) ==" -ForegroundColor Cyan
+Push-Location (Join-Path $root "web")
+try {
+    npm ci
+    if ($LASTEXITCODE -ne 0) { throw "npm ci failed." }
+    npm test
+    if ($LASTEXITCODE -ne 0) { throw "Unit tests failed." }
+    Write-Host "`n== 2/3 Web app: typecheck and production build ==" -ForegroundColor Cyan
+    npm run build
+    if ($LASTEXITCODE -ne 0) { throw "Build failed." }
+} finally { Pop-Location }
+
 docker version *> $null
-if ($LASTEXITCODE -ne 0) { Write-Error "Docker Desktop is not running. Start it and try again." }
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "`n== 3/3 Database tests skipped: Docker Desktop is not running ==" -ForegroundColor Yellow
+    Write-Host "`nWeb tests passed. Preview the app with:  cd web; npm run preview" -ForegroundColor Green
+    exit 0
+}
 
-Write-Host "`n== 1/2 Core library tests (dates, time slider, filters, evidence labels, search, AI grounding) ==" -ForegroundColor Cyan
-docker run --rm -v "${root}\Packages\TimeMachineKit:/pkg" -w /pkg swift:6.0-noble swift test
-if ($LASTEXITCODE -ne 0) { Write-Error "Core tests failed." }
-
-Write-Host "`n== 2/2 Database: schema, seed data, map queries, privacy rules (PostGIS) ==" -ForegroundColor Cyan
+Write-Host "`n== 3/3 Database: schema, seed data, map queries, privacy rules (PostGIS) ==" -ForegroundColor Cyan
 $name = "timemachine-postgis-test"
 docker rm -f $name *> $null
 docker run -d --rm --name $name -e POSTGRES_PASSWORD=test postgis/postgis:16-3.4 | Out-Null
@@ -37,4 +53,4 @@ try {
 } finally {
     docker stop $name *> $null
 }
-Write-Host "`nAll tests passed." -ForegroundColor Green
+Write-Host "`nAll tests passed. Preview the app with:  cd web; npm run preview" -ForegroundColor Green

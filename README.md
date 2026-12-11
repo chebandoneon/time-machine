@@ -1,94 +1,122 @@
 # Time Machine
 
-A native iPhone app for exploring how places changed through history. Drag a time slider from
-3000 BCE to today and watch the map of Zurich, Sofia, Rome or Istanbul change. Every record says
-how it is known: **documented fact**, **historical interpretation** or **speculative
-reconstruction**, with its sources.
+A website for exploring how places changed through history, built for phones. Drag a time slider
+from 3000 BCE to today and watch the map of Zurich, Sofia, Rome or Istanbul change. Every record
+says how it is known (**documented fact**, **historical interpretation** or **speculative
+reconstruction**) and lists its sources.
 
-> **Status: Phase 1 (foundation).** The core library, data, backend and tests are built and
-> tested on Linux. The iOS app code is written but has **not been compiled yet**: it needs a Mac
-> with Xcode. See [docs/STATUS.md](docs/STATUS.md) for exactly what has been verified.
+It is a static web app (a PWA): host the built folder anywhere, open the address on your phone,
+and add it to the home screen. It then opens full-screen like an app and works offline with the
+curated records.
 
-## Repository layout
+> **Status: Phase 1.** The app is built and tested in a phone-sized browser. See
+> [docs/STATUS.md](docs/STATUS.md) for exactly what was verified and what still needs a real
+> network or your configuration.
 
-| Path | What it is |
-|---|---|
-| `Packages/TimeMachineKit` | Swift package with all app logic, independent of UIKit: historical dates (BCE/CE), time scale, filtering, confidence classification, search, Wikimedia clients, AI grounding, bundled seed data. Unit-tested. |
-| `App/TimeMachine` | SwiftUI app (iOS 17+): MapKit map, time slider, detail pages, Timeline, Discover, Compare, AI historian, Profile. SwiftData for saved places and history. |
-| `project.yml` | [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec. The `.xcodeproj` is generated, not committed. |
-| `Config/` | Build configuration. `Secrets.xcconfig` (git-ignored) holds your Supabase host and anon key. |
-| `supabase/` | PostgreSQL + PostGIS schema, seed SQL, row-level security, and the `ask-historian` Edge Function (holds the AI key server-side). |
-| `tools/` | Seed authoring script, SQL generator, date-parity test, source/coordinate verifier. |
-| `docs/` | Architecture, data sources and licences, roadmap and risks, status. |
+## Try it on your computer
 
-## Run the app on a Mac
-
-Requirements: macOS 14+, **Xcode 16** (Xcode 15.3+ should work), Homebrew.
+Needs [Node.js](https://nodejs.org) 22 or newer (Windows, macOS or Linux).
 
 ```bash
-brew install xcodegen
+cd web
 ```
 
 ```bash
-cd TimeMachine && xcodegen generate && open TimeMachine.xcodeproj
+npm ci
 ```
 
-Pick an iPhone simulator and press Run. With no further setup the app works fully offline with
-the bundled records; the historian answers in **records-only mode** (no AI), clearly labelled.
+```bash
+npm run dev
+```
 
-To run on your **own iPhone** you need an Apple ID (free) or an Apple Developer Program
-membership (paid, needed for TestFlight and App Store). In Xcode, select the *TimeMachine*
-target, then *Signing & Capabilities*, and choose your team, or put `DEVELOPMENT_TEAM` in
-`Config/Secrets.xcconfig`. Change `bundleIdPrefix` in `project.yml` to a reverse-DNS prefix you own.
+Open the address it prints (http://localhost:5173). To try it on your phone, connect the phone
+to the same Wi-Fi and open the "Network" address it prints (e.g. http://192.168.1.20:5173).
+Over plain http, "Use my location" and offline mode are disabled by the browser; "Use map
+centre" still works. Both work once the site is hosted with HTTPS.
 
-Wikipedia summaries and Commons images load live when online. Set `TM_WIKIMEDIA_CONTACT` to
-your project's URL or a project mailbox: Wikimedia asks API clients to identify themselves.
+## Put it online and open it on your phone
 
-## Enable the AI historian (Supabase)
+```bash
+cd web && npm ci && npm run build
+```
 
-The AI key never ships in the app. The app calls a Supabase Edge Function, which holds the
-Anthropic API key as a server-side secret and answers only from the records the app sends.
+This produces `web/dist/`, a folder of static files that works from any address or sub-folder.
+Any static host with HTTPS will do. Three easy options:
 
-1. Create a project at supabase.com, then install the CLI: `brew install supabase/tap/supabase`.
-2. Link and push the schema and seed:
+- **GitHub Pages (included).** Push the repository to GitHub, then in the repository's
+  *Settings → Pages* set *Source* to **GitHub Actions**. The workflow
+  `.github/workflows/pages.yml` builds and publishes on every push to `main`, at
+  `https://<your-user>.github.io/<repository>/`.
+- **Netlify, Vercel or Cloudflare Pages.** Import the repository and set *base directory*
+  `web`, *build command* `npm run build`, *output/publish directory* `dist`.
+- **Your own server.** Copy the contents of `web/dist/` to any web server folder served over HTTPS.
+
+On the phone, open the address, then:
+
+- **iPhone (Safari):** Share → *Add to Home Screen*.
+- **Android (Chrome):** menu ⋮ → *Install app* or *Add to Home screen*.
+
+The first visit stores the app and the records on the phone, so it opens without a connection
+afterwards. Map tiles, Wikipedia summaries and photos need a connection.
+
+### Map tiles
+
+The base maps come from free public tile services (CARTO, OpenStreetMap, Esri). They are fine
+for personal use and testing. For a public site with real traffic, use a tile provider you have
+an agreement with and change the URLs in `web/src/ui/MapView.tsx`
+(see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)).
+
+## Enable the AI historian (optional)
+
+Without this, the historian answers in **records-only mode** (it lists the matching records,
+clearly labelled, no AI). With it, an AI model writes the answer, but only from the records the
+app sends, and must cite them. The AI key never reaches the browser: it lives in a Supabase Edge
+Function.
+
+1. Create a project at [supabase.com](https://supabase.com) and install the
+   [Supabase CLI](https://supabase.com/docs/guides/cli).
+2. Link the project and deploy the function with your Anthropic API key as a secret:
    ```bash
    supabase link --project-ref YOUR_PROJECT_REF
    ```
-   ```bash
-   supabase db push
-   ```
-   ```bash
-   psql "$(supabase db url)" -f supabase/seed.sql
-   ```
-   (The seed is optional for the AI feature, which uses the app's bundled records; it fills the
-   PostGIS tables used by future sync.)
-3. Store the AI key as a function secret and deploy:
    ```bash
    supabase secrets set ANTHROPIC_API_KEY=your-key
    ```
    ```bash
    supabase functions deploy ask-historian
    ```
-4. Copy `Config/Secrets.xcconfig.example` to `Config/Secrets.xcconfig` and set
-   `TM_SUPABASE_HOST` (host only, e.g. `abcd.supabase.co`) and `TM_SUPABASE_ANON_KEY` (the
-   project's anon/publishable key, safe in clients because row-level security protects data).
-5. Run `xcodegen generate` again and rebuild.
+3. Optionally restrict which websites may call it (default: any):
+   ```bash
+   supabase secrets set ALLOWED_ORIGINS=https://your-user.github.io
+   ```
+4. Give the web app the project URL and its **anon/publishable** key (*Project Settings → API*).
+   This key is designed to be public. Locally: copy `web/.env.example` to `web/.env.local` and
+   fill it in. On GitHub Pages: *Settings → Secrets and variables → Actions → Variables*, add
+   `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. On Netlify/Vercel/Cloudflare: add the same
+   two environment variables. Rebuild.
 
-Requests to the function need the project's anon key. Before a public release, also enable
-rate limiting (see `docs/PLAN.md`).
+The database schema and seed (`supabase db push`, then `psql "$(supabase db url)" -f
+supabase/seed.sql`) are optional for now: the app uses its own copy of the records, and the
+PostGIS tables are there for later sync. Before a public launch, add rate limiting to the
+function (see [docs/PLAN.md](docs/PLAN.md)).
 
 ## Tests
 
-Core library (works on macOS or Linux):
+Web app: unit tests, typecheck and build:
 
 ```bash
-cd Packages/TimeMachineKit && swift test
+cd web && npm test && npm run build
 ```
 
-Without Swift installed, run them in Docker:
+Phone-sized browser test of the main workflows (needs the `playwright` package with Chromium;
+external services are mocked). Start the preview server, then run the test in a second terminal:
 
 ```bash
-docker run --rm -v "$PWD/Packages/TimeMachineKit:/pkg" -w /pkg swift:6.0-noble swift test
+cd web && npm run preview
+```
+
+```bash
+cd web && node e2e/smoke.cjs http://localhost:4173/
 ```
 
 Database schema, seed, spatial queries and row-level security against real PostGIS (Docker):
@@ -97,19 +125,27 @@ Database schema, seed, spatial queries and row-level security against real PostG
 supabase/tests/run_local_postgis_test.sh
 ```
 
-Edge Function grounding logic (Deno):
+Edge Function grounding and CORS logic (Deno):
 
 ```bash
-cd supabase/functions/ask-historian && deno test grounding.test.ts && deno check index.ts
+cd supabase/functions/ask-historian && deno test grounding.test.ts cors.test.ts && deno check index.ts
 ```
 
-Swift/Python date parser agreement over every date in the seed (Docker):
+The app and the database generator parse every date in the seed the same way:
 
 ```bash
 tools/test_date_parity.sh
 ```
 
-App smoke tests (Mac): `xcodebuild test -scheme TimeMachine -destination 'platform=iOS Simulator,name=iPhone 16'`.
+**On Windows**, in PowerShell from the repository folder (Node.js required; the database step
+also uses Docker Desktop if it is running):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\test-windows.ps1
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs all of this on every push and attaches
+phone-sized screenshots of the app to each run.
 
 ## Data
 
@@ -122,7 +158,8 @@ development environment could not reach Wikimedia. Check them on a networked mac
 python3 tools/verify_seed.py --contact "https://github.com/your-org/time-machine"
 ```
 
-To change the seed, edit `tools/seed_authoring/build_seed.py`, then regenerate the JSON and SQL:
+To change the seed, edit `tools/seed_authoring/build_seed.py`, then regenerate the JSON (into
+`web/public/data/`) and the SQL:
 
 ```bash
 python3 tools/seed_authoring/build_seed.py && python3 tools/generate_seed_sql.py
@@ -130,24 +167,18 @@ python3 tools/seed_authoring/build_seed.py && python3 tools/generate_seed_sql.py
 
 See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for licences, attribution and the API list.
 
-## Testing from Windows
+## Repository layout
 
-The iPhone app needs Xcode, which only runs on macOS, so it cannot be built or run on Windows.
-Two ways to check it from a Windows PC:
+| Path | What it is |
+|---|---|
+| `web/src/core` | All logic that can be wrong about history, independent of the UI: historical dates (BCE/CE), time scale, filtering, evidence classification, search, Wikimedia clients, AI grounding. Unit-tested. |
+| `web/src/views`, `web/src/ui` | The screens (Explore map, Timeline, Discover, Compare, Profile, place/event pages, Ask) and shared components. React + Leaflet. |
+| `web/public/data` | The curated records (JSON), loaded by the app and cached for offline use. |
+| `web/sw` | Service worker template (offline support); the build fills in the file list. |
+| `web/e2e` | Phone-sized browser test. |
+| `supabase/` | PostgreSQL + PostGIS schema, seed SQL, row-level security, and the `ask-historian` Edge Function. |
+| `tools/` | Seed authoring, SQL generator, date-parity test, source/coordinate verifier, Windows test script. |
+| `docs/` | Architecture, data sources and licences, roadmap and risks, status. |
 
-**On GitHub's Macs (builds and runs the real app).** Push the repository to GitHub. The workflow
-in `.github/workflows/ci.yml` runs on every push: it builds the app, runs its tests in an iPhone
-simulator, and takes screenshots of each tab and a place page. Open the repository on github.com
-→ **Actions** → the latest run → download **ios-results** (screenshots and the build log).
-macOS runners are free for public repositories; private repositories use your Actions minutes
-(macOS minutes count 10×).
-
-**On your PC (logic, data and database).** Install Docker Desktop, start it, then in PowerShell
-from the repository folder:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\test-windows.ps1
-```
-
-To see the app on a real iPhone without a Mac you need a cloud Mac (e.g. a rented macOS machine)
-or TestFlight, which also requires an Apple Developer Program membership.
+The first version of this project was a native iPhone app (SwiftUI). It was replaced by this web
+app so it can be hosted and opened from any phone; the Swift code remains in the git history.

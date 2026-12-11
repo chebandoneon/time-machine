@@ -11,6 +11,7 @@
 import Anthropic from "npm:@anthropic-ai/sdk@^1";
 import { z } from "npm:zod@^3.23";
 import { enforceGrounding, SYSTEM_PROMPT, buildUserMessage, ANSWER_JSON_SCHEMA, type Answer } from "./grounding.ts";
+import { corsHeaders } from "./cors.ts";
 
 const MODEL = Deno.env.get("HISTORIAN_MODEL") ?? "claude-opus-5-5";
 const MAX_QUESTION_CHARS = 600;
@@ -54,11 +55,12 @@ const ModelAnswerSchema = z.object({
 
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the function's secrets
 
-function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
-}
-
 Deno.serve(async (req) => {
+  const cors = corsHeaders(req.headers.get("Origin"), Deno.env.get("ALLOWED_ORIGINS"));
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   let parsed;

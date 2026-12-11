@@ -1,5 +1,5 @@
-# Builds and tests everything on GitHub's machines, so it can be checked from any computer
-# (including Windows). Results and simulator screenshots appear under Actions → this run → Artifacts.
+# Builds and tests everything on GitHub's machines, so it can be checked from any computer.
+# Phone-sized screenshots of the web app appear under Actions → this run → Artifacts.
 name: CI
 
 on:
@@ -8,14 +8,51 @@ on:
   workflow_dispatch:
 
 jobs:
-  core-linux:
-    name: Core library tests (Linux)
+  web:
+    name: Web app (tests, build, phone-size browser test)
     runs-on: ubuntu-latest
-    container: swift:6.0-noble
+    defaults:
+      run:
+        working-directory: web
     steps:
       - uses: actions/checkout@v4
-      - run: swift test
-        working-directory: Packages/TimeMachineKit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: End-to-end smoke test (390×844, external services mocked)
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          npx vite preview --port 4173 --strictPort &
+          for i in $(seq 30); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
+          node e2e/smoke.cjs http://localhost:4173/ e2e/screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-screenshots
+          path: web/e2e/screenshots/
+          if-no-files-found: ignore
+
+  data:
+    name: Seed data consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: App and database parse every date the same way
+        run: tools/test_date_parity.sh
+      - name: Generated files are up to date
+        run: |
+          python3 tools/seed_authoring/build_seed.py
+          python3 tools/generate_seed_sql.py
+          git diff --exit-code -- web/public/data supabase/seed.sql
 
   backend:
     name: Database and AI function tests
@@ -31,71 +68,4 @@ jobs:
         working-directory: supabase/functions/ask-historian
         run: |
           deno check index.ts
-          deno test grounding.test.ts
-
-  ios:
-    name: iOS app build, tests and screenshots
-    runs-on: macos-15
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-      - name: Generate Xcode project
-        run: |
-          brew install xcodegen
-          xcodegen generate
-      - name: Pick a simulator
-        id: sim
-        run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c "
-          import json,sys
-          d=json.load(sys.stdin)['devices']
-          ios=[(k,v) for k,v in d.items() if 'iOS' in k]
-          ios.sort(key=lambda kv: [int(x) for x in kv[0].rsplit('iOS-',1)[1].split('-')])
-          for k,v in reversed(ios):
-              for dev in v:
-                  if dev['name'].startswith('iPhone'):
-                      print(dev['udid']); sys.exit()
-          ")
-          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
-          xcrun simctl list devices | grep "$UDID"
-      - name: Build and run tests
-        run: |
-          set -o pipefail
-          mkdir -p build
-          xcodebuild test \
-            -project TimeMachine.xcodeproj -scheme TimeMachine \
-            -destination "id=${{ steps.sim.outputs.udid }}" \
-            -resultBundlePath build/TestResults.xcresult \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/xcodebuild.log | grep -E "error:|warning: .*TimeMachine|Test Case|TEST|BUILD" || true
-          test ${PIPESTATUS[0]} -eq 0
-      - name: Screenshots of the main screens
-        if: always()
-        run: |
-          set -x
-          UDID=${{ steps.sim.outputs.udid }}
-          APP=$(find ~/Library/Developer/Xcode/DerivedData -path "*Debug-iphonesimulator/TimeMachine.app" -maxdepth 6 | head -1)
-          [ -n "$APP" ] || exit 0
-          mkdir -p screenshots
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl install "$UDID" "$APP"
-          xcrun simctl location "$UDID" set 47.3717,8.5423 || true
-          xcrun simctl privacy "$UDID" grant location com.example.timemachine.app || true
-          for tab in explore timeline discover compare profile; do
-            xcrun simctl terminate "$UDID" com.example.timemachine.app || true
-            SIMCTL_CHILD_TM_UI_TAB=$tab xcrun simctl launch "$UDID" com.example.timemachine.app
-            sleep 8
-            xcrun simctl io "$UDID" screenshot "screenshots/$tab.png"
-          done
-          SIMCTL_CHILD_TM_UI_TAB=explore SIMCTL_CHILD_TM_UI_PLACE=istanbul-hagia-sophia xcrun simctl launch --terminate-running-process "$UDID" com.example.timemachine.app
-          sleep 10
-          xcrun simctl io "$UDID" screenshot screenshots/place-detail.png
-      - name: Upload results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios-results
-          path: |
-            screenshots
-            build/xcodebuild.log
-          if-no-files-found: ignore
+          deno test grounding.test.ts cors.test.ts

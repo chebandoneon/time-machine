@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Authoring helper that emits the curated seed JSON files.
 
-The generated JSON in Packages/TimeMachineKit/Sources/TimeMachineKit/Resources/Seed is the
+The generated JSON in web/public/data is the
 source of truth that ships in the app; this script only exists to keep repetitive fields
 (source descriptors, licences) consistent while curating. Edit here, re-run, review the diff.
 
@@ -19,8 +19,7 @@ import os
 import sys
 from urllib.parse import quote
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "..", "Packages", "TimeMachineKit", "Sources",
-                   "TimeMachineKit", "Resources", "Seed")
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "web", "public", "data")
 
 DOC, INT, SPEC = "documented_fact", "historical_interpretation", "speculative_reconstruction"
 

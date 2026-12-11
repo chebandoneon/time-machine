@@ -30,11 +30,13 @@ Known simplifications: political control per city is coarse (e.g. Sofia under th
 
 | Service | Used for | Key needed | Status in app |
 |---|---|---|---|
-| Wikipedia REST (`/api/rest_v1/page/summary`) | Live summary and lead image per place | No (User-Agent required) | Implemented |
+| Wikipedia REST (`/api/rest_v1/page/summary`) | Live summary and lead image per place | No (browsers send their own User-Agent; tools set one) | Implemented |
 | Wikimedia Commons API | Image licence/author metadata; image search for Compare | No | Implemented |
 | Wikidata SPARQL | "What stood here?" nearby dated items | No | Implemented |
 | Wikidata entity JSON | Coordinate checks in `verify_seed.py` | No | Tool |
-| Apple MapKit | Base map, satellite | No (Apple developer account for devices) | Implemented |
+| CARTO basemaps (Voyager) | "Atlas" base map | No for light, non-commercial use; check CARTO's terms for production traffic | Implemented |
+| OpenStreetMap standard tiles | "Streets" base map | No, but the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) forbids heavy use | Implemented |
+| Esri World Imagery | "Satellite" base map | No for light use; Esri's terms apply (an ArcGIS account for production) | Implemented |
 | Anthropic API (via Supabase function) | AI historian | **Yes**, server-side secret | Implemented, needs config |
 | Supabase | Postgres/PostGIS, Edge Functions, later auth & sync | Project anon key (public) | Schema + function; app sync Phase 3 |
 | OpenStreetMap / Overpass | Historic features (`historic=*`) | No (fair-use limits) | Phase 2 |
@@ -53,4 +55,5 @@ Keys for Europeana or Smithsonian must also go into backend secrets, not the app
 - Wikipedia text: "Text: CC BY-SA 4.0, Wikipedia contributors", with a link to the article.
 - Commons images: author/credit, licence short name, licence link and file page link.
 - Wikidata: CC0, labelled "Live external data".
-- Map data: Apple Maps attribution is drawn by MapKit.
+- Map data: each base map's attribution is shown in the map corner and on the About page (© OpenStreetMap contributors, © CARTO, Esri and its imagery providers).
+- For a site with real traffic, switch the tile URLs in `web/src/ui/MapView.tsx` to a provider you have an agreement with (for example MapTiler, Stadia Maps, Thunderforest, or your own tiles). The app does not cache tiles for offline use, as the public providers' policies do not allow it.

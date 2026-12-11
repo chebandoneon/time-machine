@@ -1,7 +1,0 @@
-// Shared build settings. Secrets and per-developer values live in Secrets.xcconfig (git-ignored).
-// Copy Secrets.xcconfig.example to Secrets.xcconfig and fill it in.
-TM_SUPABASE_HOST =
-TM_SUPABASE_ANON_KEY =
-TM_WIKIMEDIA_CONTACT = https:/$()/github.com/your-org/time-machine
-
-#include? "Secrets.xcconfig"

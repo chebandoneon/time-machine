@@ -1,18 +1,15 @@
-# Xcode / SwiftPM
-.build/
-DerivedData/
-*.xcodeproj/xcuserdata/
-*.xcworkspace/xcuserdata/
-.swiftpm/
-TimeMachine.xcodeproj/
+# Web app
+node_modules/
+web/dist/
+web/e2e/screenshots/
 # Secrets: never commit real configuration
-Config/Secrets.xcconfig
+.env
+.env.local
+.env.*.local
 supabase/.env
 supabase/functions/.env
-.env
 # Tooling
 __pycache__/
 tools/out/
-.DS_Store
-App/TimeMachine/Info.plist
 tools/seed_verification_report.json
+.DS_Store

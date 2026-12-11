@@ -29,7 +29,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SEED = ROOT / "Packages/TimeMachineKit/Sources/TimeMachineKit/Resources/Seed"
+SEED = ROOT / "web/public/data"
 REPORT = ROOT / "tools/seed_verification_report.json"
 RADIUS = {"verified": 25, "approximate": 150, "area": 400, "representative": 600, "uncertain": 1000}
 

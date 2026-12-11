@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates supabase/seed.sql from the bundled seed JSON, so the app's offline data and the
 backend never drift apart. Date literals are parsed with the same grammar and the same
-astronomical-year rules as the Swift HistoricalDateParser (checked by tools/test_date_parity.sh).
+astronomical-year rules as the web app's date parser (checked by tools/test_date_parity.sh).
 
 Usage: python3 tools/generate_seed_sql.py [--out supabase/seed.sql] [--dump-dates]
 """
@@ -12,13 +12,13 @@ import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SEED_DIR = os.path.join(ROOT, "Packages", "TimeMachineKit", "Sources", "TimeMachineKit", "Resources", "Seed")
+SEED_DIR = os.path.join(ROOT, "web", "public", "data")
 FILES = ["global", "zurich", "sofia", "rome", "istanbul"]
 
 
 def parse_date(raw):
     """Returns (astronomical_year, precision, approximate) or raises ValueError.
-    Mirrors Sources/TimeMachineKit/Dates/HistoricalDateParser.swift."""
+    Mirrors web/src/core/dates.ts (parseDate)."""
     s = raw.strip().lower()
     if not s:
         raise ValueError("empty date")
@@ -60,7 +60,7 @@ def parse_date(raw):
             start, end = 1 - first, 1 - last
         if third is not None:
             span = end - start + 1
-            mid = start + span * (2 * third + 1) // 6  # span > 0, so floor == Swift's truncation
+            mid = start + span * (2 * third + 1) // 6  # span > 0, so floor == truncation (Math.trunc in dates.ts)
             return mid, ("decade" if unit == 100 else "century"), True
         return start + (end - start + 1) // 2, precision, approx
 
